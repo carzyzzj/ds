@@ -37,6 +37,30 @@
       ],
       "enabled": true,
       "rights_status": "No explicit playlist license or per-stream authorization verified"
+    },
+    {
+      "name": "vbskycn/iptv IPv4",
+      "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
+      "enabled": true,
+      "rights_status": "Public playlist; broadcast rights not certified"
+    },
+    {
+      "name": "Kimentanm/aptv",
+      "url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+      "enabled": true,
+      "rights_status": "Public playlist; broadcast rights not certified"
+    },
+    {
+      "name": "YueChan/Live",
+      "url": "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u",
+      "enabled": true,
+      "rights_status": "Public playlist; broadcast rights not certified"
+    },
+    {
+      "name": "zbefine/iptv",
+      "url": "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u",
+      "enabled": true,
+      "rights_status": "Public playlist; broadcast rights not certified"
     }
   ]
 }

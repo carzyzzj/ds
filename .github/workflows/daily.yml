@@ -390,7 +390,7 @@ jobs:
                       'on_source_failure': 'retain previous complete playlists',
                   }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
                   report.update(status='published', **details)
-                  links = '\n'.join('|' + label + '|https://raw.githubusercontent.com/nut7nan/my-tv-sources/main/playlists/' + slug + '.m3u|'
+                  links = '\n'.join('|' + label + '|https://raw.githubusercontent.com/carzyzzj/ds/main/playlists/' + slug + '.m3u|'
                                     for slug, label in [('all', '全部')] + CATEGORIES)
                   names = '\n'.join('- ' + s['name'] + ': ' + ', '.join(s.get('urls') or [s.get('url') or s.get('path')])
                                     for s in config['sources'] if s.get('enabled', True))

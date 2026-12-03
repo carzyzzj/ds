@@ -372,7 +372,7 @@ jobs:
 
           def main():
               report = {'time': datetime.now(timezone.utc).isoformat(), 'status': 'retained',
-                        'policy': 'dsj-all-other-sources-channel-list-five-categories-with-promo-filter-and-probe'}
+                        'policy': 'dsj-all-other-sources-channel-list-five-categories-with-promo-filter-no-probe'}
               for d in ['reports', 'playlists']:
                   Path(d).mkdir(exist_ok=True)
               try:
@@ -419,7 +419,8 @@ jobs:
                       'preferred_order': 'config/channel-order.json',
                       'categories': dict(CATEGORIES),
                       'deduplicate': 'normalized channel name + exact URL',
-                      'promo_filter': 'PROMO_BLOCK_HOSTS + PROMO_BLOCK_PATH_KEYWORDS in daily.yml',
+                      'promo_filter': 'PROMO_BLOCK_DOMAINS + PATH_KEYWORDS + QUERY + fake-host + fragment recursion',
+                      'dead_link_check': 'disabled (no connectivity probe; all parsed lines kept)',
                       'probe': {'enabled': PROBE_ENABLED, 'concurrency': PROBE_CONCURRENCY,
                                 'timeout': PROBE_TIMEOUT, 'keep_unverified': KEEP_UNVERIFIED,
                                 'max_lines_per_channel': MAX_LINES_PER_CHANNEL},

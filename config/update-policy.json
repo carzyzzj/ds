@@ -12,9 +12,10 @@
     "other": "其他"
   },
   "deduplicate": "normalized channel name + exact URL",
-  "promo_filter": "PROMO_BLOCK_HOSTS + PROMO_BLOCK_PATH_KEYWORDS in daily.yml",
+  "promo_filter": "PROMO_BLOCK_DOMAINS + PATH_KEYWORDS + QUERY + fake-host + fragment recursion",
+  "dead_link_check": "disabled (no connectivity probe; all parsed lines kept)",
   "probe": {
-    "enabled": true,
+    "enabled": false,
     "concurrency": 32,
     "timeout": 6,
     "keep_unverified": true,

@@ -1,7 +1,7 @@
 {
-  "time": "2026-12-03T09:03:06.787727+00:00",
+  "time": "2026-12-03T11:40:04.653568+00:00",
   "status": "published",
-  "policy": "dsj-all-other-sources-channel-list-five-categories-with-promo-filter-and-probe",
+  "policy": "dsj-all-other-sources-channel-list-five-categories-with-promo-filter-no-probe",
   "sources": [
     {
       "source": "User IPv4 supplement / supplemental.m3u",
@@ -37,35 +37,24 @@
       "mobile_blocked": 0
     },
     {
-      "source": "Guovin IPv4 / ipv4.m3u",
-      "scope": "channel-list",
-      "entries": 277,
-      "added": 129,
-      "duplicates": 73,
-      "invalid": 0,
-      "filtered": 75,
-      "promo_blocked": 0,
-      "mobile_blocked": 0
-    },
-    {
       "source": "CCSH/IPTV / live.m3u",
       "scope": "channel-list",
       "entries": 4244,
-      "added": 1353,
-      "duplicates": 321,
+      "added": 1449,
+      "duplicates": 225,
       "invalid": 28,
       "filtered": 2570,
       "promo_blocked": 445,
       "mobile_blocked": 0
     },
     {
-      "source": "bang359/dsj / iphone.txt",
-      "scope": "all",
-      "entries": 105,
-      "added": 100,
-      "duplicates": 5,
+      "source": "Guovin IPv4 / ipv4.m3u",
+      "scope": "channel-list",
+      "entries": 277,
+      "added": 33,
+      "duplicates": 169,
       "invalid": 0,
-      "filtered": 0,
+      "filtered": 75,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
@@ -73,8 +62,8 @@
       "source": "bang359/dsj / dsjcs.txt",
       "scope": "all",
       "entries": 1260,
-      "added": 1172,
-      "duplicates": 88,
+      "added": 1176,
+      "duplicates": 84,
       "invalid": 3,
       "filtered": 0,
       "promo_blocked": 0,
@@ -103,6 +92,17 @@
       "mobile_blocked": 0
     },
     {
+      "source": "bang359/dsj / iphone.txt",
+      "scope": "all",
+      "entries": 105,
+      "added": 96,
+      "duplicates": 9,
+      "invalid": 0,
+      "filtered": 0,
+      "promo_blocked": 0,
+      "mobile_blocked": 0
+    },
+    {
       "source": "bang359/dsj / yc.txt",
       "scope": "all",
       "entries": 638,
@@ -111,6 +111,17 @@
       "invalid": 2,
       "filtered": 0,
       "promo_blocked": 5,
+      "mobile_blocked": 0
+    },
+    {
+      "source": "vbskycn/iptv IPv4 / iptv4.m3u",
+      "scope": "channel-list",
+      "entries": 315,
+      "added": 6,
+      "duplicates": 18,
+      "invalid": 0,
+      "filtered": 291,
+      "promo_blocked": 0,
       "mobile_blocked": 0
     },
     {
@@ -125,13 +136,13 @@
       "mobile_blocked": 0
     },
     {
-      "source": "vbskycn/iptv IPv4 / iptv4.m3u",
+      "source": "YueChan/Live / IPTV.m3u",
       "scope": "channel-list",
-      "entries": 335,
-      "added": 9,
-      "duplicates": 25,
+      "entries": 96,
+      "added": 54,
+      "duplicates": 0,
       "invalid": 0,
-      "filtered": 301,
+      "filtered": 42,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
@@ -147,17 +158,6 @@
       "mobile_blocked": 81
     },
     {
-      "source": "YueChan/Live / IPTV.m3u",
-      "scope": "channel-list",
-      "entries": 96,
-      "added": 54,
-      "duplicates": 0,
-      "invalid": 0,
-      "filtered": 42,
-      "promo_blocked": 0,
-      "mobile_blocked": 0
-    },
-    {
       "source": "zbefine/iptv / iptv.m3u",
       "scope": "channel-list",
       "entries": 1286,
@@ -171,15 +171,15 @@
   ],
   "total_channels": 1118,
   "new_channels": 983,
-  "total_lines": 4156,
+  "total_lines": 4153,
   "categories": {
     "cctv": {
       "channels": 35,
-      "lines": 894
+      "lines": 892
     },
     "local": {
       "channels": 68,
-      "lines": 1401
+      "lines": 1400
     },
     "hmt": {
       "channels": 17,

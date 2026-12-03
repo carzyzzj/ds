@@ -1,12 +1,12 @@
 #EXTM3U
 #EXTINF:-1 group-title="其他",CETV1
 http://120.76.248.139/live/bfgd/4200000135.m3u8
-#EXTINF:-1 tvg-id="CETV-1" tvg-name="CETV-1" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CETV-1.png" group-title="其他",CETV1
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cetv1hd
-#EXTINF:-1 tvg-id="CETV-1" tvg-name="CETV-1" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CETV-1.png" group-title="其他",CETV1
-http://38.75.136.137:98/gslb/dsdqpub/cetv1hd.m3u8?auth=testpub
 #EXTINF:-1  tvg-name="CETV1" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
 http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225652/index.m3u8
+#EXTINF:-1  tvg-name="CETV1" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cetv1hd
+#EXTINF:-1  tvg-name="CETV1" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
+http://38.75.136.137:98/gslb/dsdqpub/cetv1hd.m3u8?auth=testpub
 #EXTINF:-1  tvg-name="CETV1" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
 http://39.165.39.49:85/tsfile/live/1090_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1  tvg-name="CETV1" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
@@ -19,8 +19,6 @@ http://120.237.39.10:9901/tsfile/live/1039_1.m3u8?key=txiptv&playlive=1&down=1
 http://ahmaslt.sohu.blog:8000/hls/19/index.m3u8
 #EXTINF:-1 group-title="其他",CETV1
 http://zmgd.zyrnet.com:8888/hls/16/index.m3u8
-#EXTINF:-1 tvg-id="CETV-1" tvg-name="CETV-1" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CETV-1.png" group-title="其他",CETV1
-http://198.204.228.26/live/cetv1hd.m3u8
 #EXTINF:-1  tvg-name="CETV1" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
 https://h5cul1yar48um3t.wcetv.com/hls/wcetv318.m3u8
 #EXTINF:-1  tvg-name="CETV1" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
@@ -32,6 +30,8 @@ http://175.24.134.198:1234/923287154
 #EXTINF:-1  tvg-name="CETV1" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
 http://110.40.170.5:8890/diai/live_iptv.php?id=41&token=sfjfd78tfk
 #EXTINF:-1  tvg-name="CETV1" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
+http://198.204.228.26/live/cetv1hd.m3u8
+#EXTINF:-1  tvg-name="CETV1" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
 http://183.11.239.36:808/hls/122/index.m3u8
 #EXTINF:-1  tvg-name="CETV1" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
 http://mg.cttv.vip/923287154
@@ -40,9 +40,9 @@ http://xch819.cn:7788/923287154
 #EXTINF:-1  tvg-name="CETV1" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
 https://iptv.raind.fun/923287154
 #EXTINF:-1 group-title="其他",CETV1
-http://fn.wsk-net.online:6008/relay/ysp-cetv1.m3u8
-#EXTINF:-1 group-title="其他",CETV1
 http://114.228.118.193:7788/923287154
+#EXTINF:-1 group-title="其他",CETV1
+http://fn.wsk-net.online:6008/relay/ysp-cetv1.m3u8
 #EXTINF:-1 group-title="其他",CETV2
 http://120.76.248.139/live/bfgd/4200000492.m3u8
 #EXTINF:-1  tvg-name="CETV2" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV2.png" group-title="其他",CETV2
@@ -77,12 +77,12 @@ http://106.59.3.189:55555/rtp/239.200.201.121:8780
 http://221.220.133.111:8012/rtp/239.3.1.54:4120
 #EXTINF:-1 group-title="其他",CETV2
 http://114.228.118.193:7788/923287211
+#EXTINF:-1  tvg-name="CETV3" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV3.png" group-title="其他",CETV3
+http://192.151.150.154/live/cetv3.m3u8
 #EXTINF:-1 tvg-id="CETV-3" tvg-name="CETV-3" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CETV-3.png" group-title="其他",CETV3
 http://198.204.228.26/live/cetv3.m3u8
 #EXTINF:-1 tvg-id="CETV-3" tvg-name="CETV-3" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CETV-3.png" group-title="其他",CETV3
 http://107.150.60.122/live/cetv3.m3u8
-#EXTINF:-1  tvg-name="CETV3" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV3.png" group-title="其他",CETV3
-http://192.151.150.154/live/cetv3.m3u8
 #EXTINF:-1 group-title="其他",CETV3
 http://183.222.15.202:4321/rtp/239.11.0.247:5140
 #EXTINF:-1  tvg-name="CETV4" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV4.png" group-title="其他",CETV4
@@ -123,8 +123,6 @@ http://39.77.158.179:4002/rtp/239.253.254.116:8000
 http://114.228.118.193:7788/923287339
 #EXTINF:-1 group-title="其他",CHC动作电影
 http://38.75.136.137:98/gslb/dsdqpub/chcdz.m3u8?auth=testpub
-#EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CHC动作电影.png" group-title="其他",CHC动作电影
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=chcdz
 #EXTINF:-1  tvg-name="CHC动作电影" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC动作电影.png" group-title="其他",CHC动作电影
 http://120.238.94.82:9901/tsfile/live/1052_1.m3u8
 #EXTINF:-1  tvg-name="CHC动作电影" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC动作电影.png" group-title="其他",CHC动作电影
@@ -133,12 +131,14 @@ http://120.198.86.186:9901/tsfile/live/1047_1.m3u8?key=txiptv&playlive=1&authid=
 http://183.237.95.108:9901/tsfile/live/1006_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1  tvg-name="CHC动作电影" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC动作电影.png" group-title="其他",CHC动作电影
 http://120.238.84.45:9901/tsfile/live/1094_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CHC动作电影.png" group-title="其他",CHC动作电影
-http://198.204.228.26/live/chcdz.m3u8
-#EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CHC动作电影.png" group-title="其他",CHC动作电影
-http://192.151.150.154/live/chcdz.m3u8
-#EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CHC动作电影.png" group-title="其他",CHC动作电影
+#EXTINF:-1  tvg-name="CHC动作电影" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC动作电影.png" group-title="其他",CHC动作电影
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=chcdz
+#EXTINF:-1  tvg-name="CHC动作电影" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC动作电影.png" group-title="其他",CHC动作电影
 http://107.150.60.122/live/chcdz.m3u8
+#EXTINF:-1  tvg-name="CHC动作电影" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC动作电影.png" group-title="其他",CHC动作电影
+http://192.151.150.154/live/chcdz.m3u8
+#EXTINF:-1  tvg-name="CHC动作电影" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC动作电影.png" group-title="其他",CHC动作电影
+http://198.204.228.26/live/chcdz.m3u8
 #EXTINF:-1  tvg-name="CHC动作电影" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC动作电影.png" group-title="其他",CHC动作电影
 http://69.30.245.50/live/chcdz.m3u8
 #EXTINF:-1  tvg-name="CHC动作电影" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC动作电影.png" group-title="其他",CHC动作电影
@@ -173,20 +173,18 @@ rtp://239.3.1.106:8001
 http://59.49.41.41/live.aishang.ctlcdn.com/00000110240324_1/playlist.m3u8?CONTENTID=00000110240324_1
 #EXTINF:-1 group-title="其他",CHC家庭影院
 http://38.75.136.137:98/gslb/dsdqpub/chcjt.m3u8?auth=testpub
-#EXTINF:-1 tvg-id="CHC家庭影院" tvg-name="CHC家庭影院" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CHC家庭影院.png" group-title="其他",CHC家庭影院
+#EXTINF:-1  tvg-name="CHC家庭影院" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC家庭影院.png" group-title="其他",CHC家庭影院
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=chcjt
 #EXTINF:-1  tvg-name="CHC家庭影院" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC家庭影院.png" group-title="其他",CHC家庭影院
 http://218.13.139.26:9901/tsfile/live/0018_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="其他",CHC家庭影院
 http://120.238.84.45:9901/tsfile/live/1093_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CHC家庭影院" tvg-name="CHC家庭影院" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CHC家庭影院.png" group-title="其他",CHC家庭影院
+#EXTINF:-1  tvg-name="CHC家庭影院" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC家庭影院.png" group-title="其他",CHC家庭影院
 http://192.151.150.154/live/chcjt.m3u8
-#EXTINF:-1 tvg-id="CHC家庭影院" tvg-name="CHC家庭影院" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CHC家庭影院.png" group-title="其他",CHC家庭影院
-http://198.204.228.26/live/chcjt.m3u8
-#EXTINF:-1 tvg-id="CHC家庭影院" tvg-name="CHC家庭影院" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CHC家庭影院.png" group-title="其他",CHC家庭影院
-http://107.150.60.122/live/chcjt.m3u8
 #EXTINF:-1  tvg-name="CHC家庭影院" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC家庭影院.png" group-title="其他",CHC家庭影院
 http://69.30.245.50/live/chcjt.m3u8
+#EXTINF:-1  tvg-name="CHC家庭影院" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC家庭影院.png" group-title="其他",CHC家庭影院
+http://107.150.60.122/live/chcjt.m3u8
 #EXTINF:-1  tvg-name="CHC家庭影院" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC家庭影院.png" group-title="其他",CHC家庭影院
 http://116.237.170.51:7788/644368373
 #EXTINF:-1  tvg-name="CHC家庭影院" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC家庭影院.png" group-title="其他",CHC家庭影院
@@ -205,6 +203,8 @@ http://110.40.170.5:8890/diai/live_iptv.php?id=51&token=sfjfd78tfk
 http://182.115.48.2:20002/644368373
 #EXTINF:-1  tvg-name="CHC家庭影院" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC家庭影院.png" group-title="其他",CHC家庭影院
 http://dassby.qqff.top:99/live/CHC家庭影院/index.m3u8
+#EXTINF:-1  tvg-name="CHC家庭影院" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC家庭影院.png" group-title="其他",CHC家庭影院
+http://198.204.228.26/live/chcjt.m3u8
 #EXTINF:-1  tvg-name="CHC家庭影院" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC家庭影院.png" group-title="其他",CHC家庭影院
 http://api2.52tb.xyz/info?id=220&token=20230218jsyklh
 #EXTINF:-1  tvg-name="CHC家庭影院" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC家庭影院.png" group-title="其他",CHC家庭影院
@@ -385,8 +385,6 @@ http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_KAKU/G_KAKU.m3u8
 rtp://239.3.1.189:8000
 #EXTINF:-1 group-title="其他",广东体育
 http://116.77.33.98:44330/tsfile/live/1004_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 tvg-id="广东体育" tvg-name="广东体育" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广东体育.png" group-title="其他",广东体育
-http://38.75.136.137:98/gslb/dsdqpub/gdty.m3u8?auth=testpub
 #EXTINF:-1  tvg-name="广东体育" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/广东体育.png" group-title="其他",广东体育
 http://61.143.43.2:9901/tsfile/live/1001_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1  tvg-name="广东体育" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/广东体育.png" group-title="其他",广东体育
@@ -397,20 +395,22 @@ http://218.13.170.98:9901/tsfile/live/0019_1.m3u8
 http://120.198.95.220:9901/tsfile/live/1010_1.m3u8?key=txiptv
 #EXTINF:-1  tvg-name="广东体育" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/广东体育.png" group-title="其他",广东体育
 http://183.237.95.108:9901/tsfile/live/1033_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-id="广东体育" tvg-name="广东体育" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广东体育.png" group-title="其他",广东体育
+http://38.75.136.137:98/gslb/dsdqpub/gdty.m3u8?auth=testpub
 #EXTINF:-1 group-title="其他",广东体育
 http://120.238.84.45:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="其他",广东体育
 http://120.237.39.10:9901/tsfile/live/1010_1.m3u8?key=txiptv&playlive=1&down=1
 #EXTINF:-1 group-title="其他",广东体育
 http://183.62.8.58:50085/tsfile/live/1003_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="广东体育" tvg-name="广东体育" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广东体育.png" group-title="其他",广东体育
-http://173.208.234.146/live/gdty.m3u8
 #EXTINF:-1  tvg-name="广东体育" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/广东体育.png" group-title="其他",广东体育
 http://cdn2.163189.xyz/live/gdty/stream.m3u8
 #EXTINF:-1  tvg-name="广东体育" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/广东体育.png" group-title="其他",广东体育
 https://epg.pw/stream/7b470f9fc5c305db0c8622117b7b25ca00eb35ba3e93e865cf0ff9df5c736681.m3u8
 #EXTINF:-1  tvg-name="广东体育" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/广东体育.png" group-title="其他",广东体育
 http://167.88.62.43:64013/0.ts
+#EXTINF:-1  tvg-name="广东体育" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/广东体育.png" group-title="其他",广东体育
+http://173.208.234.146/live/gdty.m3u8
 #EXTINF:-1  tvg-name="广东体育" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/广东体育.png" group-title="其他",广东体育
 https://2.fast.hidns.vip/163189/gdty
 #EXTINF:-1  tvg-name="广东体育" tvg-logo="https://ghfast.top/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/广东体育.png" group-title="其他",广东体育
@@ -480,79 +480,79 @@ http://107.150.60.122/live/cctv4k.m3u8
 #EXTINF:-1 group-title="其他",CCTV-8K
 http://107.150.60.122/live/cctv8k.m3u8
 #EXTINF:-1 group-title="其他",CCTV10科教
-http://fn.wsk-net.online:6008/relay/ysp-cctv10.m3u8
-#EXTINF:-1 group-title="其他",CCTV10科教
 http://114.228.118.193:7788/624878405
+#EXTINF:-1 group-title="其他",CCTV10科教
+http://fn.wsk-net.online:6008/relay/ysp-cctv10.m3u8
 #EXTINF:-1 group-title="其他",CCTV10科教
 http://mg.cttv.vip/624878405
 #EXTINF:-1 group-title="其他",CCTV11戏曲
-http://fn.wsk-net.online:6008/relay/ysp-cctv11.m3u8
-#EXTINF:-1 group-title="其他",CCTV11戏曲
 http://114.228.118.193:7788/667987558
+#EXTINF:-1 group-title="其他",CCTV11戏曲
+http://fn.wsk-net.online:6008/relay/ysp-cctv11.m3u8
 #EXTINF:-1 group-title="其他",CCTV11戏曲
 http://mg.cttv.vip/667987558
 #EXTINF:-1 group-title="其他",CCTV12社会与法
-http://fn.wsk-net.online:6008/relay/ysp-cctv12.m3u8
-#EXTINF:-1 group-title="其他",CCTV12社会与法
 http://114.228.118.193:7788/673168185
+#EXTINF:-1 group-title="其他",CCTV12社会与法
+http://fn.wsk-net.online:6008/relay/ysp-cctv12.m3u8
 #EXTINF:-1 group-title="其他",CCTV12社会与法
 http://mg.cttv.vip/673168185
 #EXTINF:-1 group-title="其他",CCTV13新闻
-http://fn.wsk-net.online:6008/relay/ysp-cctv13.m3u8
-#EXTINF:-1 group-title="其他",CCTV13新闻
 http://114.228.118.193:7788/608807423
 #EXTINF:-1 group-title="其他",CCTV13新闻
+http://fn.wsk-net.online:6008/relay/ysp-cctv13.m3u8
+#EXTINF:-1 group-title="其他",CCTV13新闻
 http://mg.cttv.vip/608807423
-#EXTINF:-1 group-title="其他",CCTV14少儿
-http://fn.wsk-net.online:6008/relay/ysp-cctv14.m3u8
 #EXTINF:-1 group-title="其他",CCTV14少儿
 http://114.228.118.193:7788/624878440
 #EXTINF:-1 group-title="其他",CCTV14少儿
 http://iptv.4666888.xyz/iptv2A.php?id=12
 #EXTINF:-1 group-title="其他",CCTV14少儿
+http://fn.wsk-net.online:6008/relay/ysp-cctv14.m3u8
+#EXTINF:-1 group-title="其他",CCTV14少儿
 http://mg.cttv.vip/624878440
 #EXTINF:-1 group-title="其他",CCTV15音乐
-http://fn.wsk-net.online:6008/relay/ysp-cctv15.m3u8
-#EXTINF:-1 group-title="其他",CCTV15音乐
 http://114.228.118.193:7788/673168223
+#EXTINF:-1 group-title="其他",CCTV15音乐
+http://fn.wsk-net.online:6008/relay/ysp-cctv15.m3u8
 #EXTINF:-1 group-title="其他",CCTV15音乐
 http://mg.cttv.vip/673168223
 #EXTINF:-1 group-title="其他",CCTV16奥林匹克
 http://fn.wsk-net.online:6008/relay/ysp-cctv16.m3u8
 #EXTINF:-1 group-title="其他",CCTV17农业农村
-http://fn.wsk-net.online:6008/relay/ysp-cctv17.m3u8
-#EXTINF:-1 group-title="其他",CCTV17农业农村
 http://114.228.118.193:7788/673168256
 #EXTINF:-1 group-title="其他",CCTV17农业农村
+http://fn.wsk-net.online:6008/relay/ysp-cctv17.m3u8
+#EXTINF:-1 group-title="其他",CCTV17农业农村
 http://mg.cttv.vip/673168256
-#EXTINF:-1 group-title="其他",CCTV1综合
-http://fn.wsk-net.online:6008/relay/ysp-cctv1.m3u8
 #EXTINF:-1 group-title="其他",CCTV1综合
 http://114.228.118.193:7788/608807420
 #EXTINF:-1 group-title="其他",CCTV1综合
 http://iptv.4666888.xyz/iptv2A.php?id=7
 #EXTINF:-1 group-title="其他",CCTV1综合
+http://fn.wsk-net.online:6008/relay/ysp-cctv1.m3u8
+#EXTINF:-1 group-title="其他",CCTV1综合
 http://mg.cttv.vip/608807420
-#EXTINF:-1 group-title="其他",CCTV2财经
-http://fn.wsk-net.online:6008/relay/ysp-cctv2.m3u8
 #EXTINF:-1 group-title="其他",CCTV2财经
 http://114.228.118.193:7788/631780532
 #EXTINF:-1 group-title="其他",CCTV2财经
 http://iptv.4666888.xyz/iptv2A.php?id=8
 #EXTINF:-1 group-title="其他",CCTV2财经
+http://fn.wsk-net.online:6008/relay/ysp-cctv2.m3u8
+#EXTINF:-1 group-title="其他",CCTV2财经
 http://mg.cttv.vip/631780532
-#EXTINF:-1 group-title="其他",CCTV3综艺
-http://fn.wsk-net.online:6008/relay/ysp-cctv3.m3u8
 #EXTINF:-1 group-title="其他",CCTV3综艺
 http://114.228.118.193:7788/624878271
 #EXTINF:-1 group-title="其他",CCTV3综艺
 http://iptv.4666888.xyz/iptv2A.php?id=9
 #EXTINF:-1 group-title="其他",CCTV3综艺
+http://fn.wsk-net.online:6008/relay/ysp-cctv3.m3u8
+#EXTINF:-1 group-title="其他",CCTV3综艺
 http://mg.cttv.vip/624878271
 #EXTINF:-1 group-title="其他",CCTV4中文国际
-http://fn.wsk-net.online:6008/relay/ysp-cctv4.m3u8
-#EXTINF:-1 group-title="其他",CCTV4中文国际
 http://114.228.118.193:7788/631780421
+#EXTINF:-1 group-title="其他",CCTV4中文国际
+http://fn.wsk-net.online:6008/relay/ysp-cctv4.m3u8
 #EXTINF:-1 group-title="其他",CCTV4中文国际
 http://mg.cttv.vip/631780421
 #EXTINF:-1 group-title="其他",CCTV4欧洲
@@ -570,39 +570,39 @@ http://mg.cttv.vip/608807416
 #EXTINF:-1 group-title="其他",CCTV5+体育赛事
 http://116.77.33.98:44330/tsfile/live/0006_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="其他",CCTV5+体育赛事
-http://fn.wsk-net.online:6008/relay/ysp-cctv5p.m3u8
-#EXTINF:-1 group-title="其他",CCTV5+体育赛事
 http://114.228.118.193:7788/641886773
+#EXTINF:-1 group-title="其他",CCTV5+体育赛事
+http://fn.wsk-net.online:6008/relay/ysp-cctv5p.m3u8
 #EXTINF:-1 group-title="其他",CCTV5+体育赛事
 http://mg.cttv.vip/641886773
 #EXTINF:-1 group-title="其他",CCTV5体育
-http://fn.wsk-net.online:6008/relay/ysp-cctv5.m3u8
-#EXTINF:-1 group-title="其他",CCTV5体育
 http://114.228.118.193:7788/641886683
+#EXTINF:-1 group-title="其他",CCTV5体育
+http://fn.wsk-net.online:6008/relay/ysp-cctv5.m3u8
 #EXTINF:-1 group-title="其他",CCTV5体育
 http://mg.cttv.vip/641886683
 #EXTINF:-1 group-title="其他",CCTV6电影
-http://fn.wsk-net.online:6008/relay/ysp-cctv6.m3u8
-#EXTINF:-1 group-title="其他",CCTV6电影
 http://114.228.118.193:7788/624878396
+#EXTINF:-1 group-title="其他",CCTV6电影
+http://fn.wsk-net.online:6008/relay/ysp-cctv6.m3u8
 #EXTINF:-1 group-title="其他",CCTV6电影
 http://mg.cttv.vip/624878396
 #EXTINF:-1 group-title="其他",CCTV7国防军事
-http://fn.wsk-net.online:6008/relay/ysp-cctv7.m3u8
-#EXTINF:-1 group-title="其他",CCTV7国防军事
 http://114.228.118.193:7788/673168121
+#EXTINF:-1 group-title="其他",CCTV7国防军事
+http://fn.wsk-net.online:6008/relay/ysp-cctv7.m3u8
 #EXTINF:-1 group-title="其他",CCTV7国防军事
 http://mg.cttv.vip/673168121
 #EXTINF:-1 group-title="其他",CCTV8电视剧
-http://fn.wsk-net.online:6008/relay/ysp-cctv8.m3u8
-#EXTINF:-1 group-title="其他",CCTV8电视剧
 http://114.228.118.193:7788/624878356
+#EXTINF:-1 group-title="其他",CCTV8电视剧
+http://fn.wsk-net.online:6008/relay/ysp-cctv8.m3u8
 #EXTINF:-1 group-title="其他",CCTV8电视剧
 http://mg.cttv.vip/624878356
 #EXTINF:-1 group-title="其他",CCTV9纪录
-http://fn.wsk-net.online:6008/relay/ysp-cctv9.m3u8
-#EXTINF:-1 group-title="其他",CCTV9纪录
 http://114.228.118.193:7788/673168140
+#EXTINF:-1 group-title="其他",CCTV9纪录
+http://fn.wsk-net.online:6008/relay/ysp-cctv9.m3u8
 #EXTINF:-1 group-title="其他",CCTV9纪录
 http://mg.cttv.vip/673168140
 #EXTINF:-1 group-title="其他",CCTV世界地理
@@ -634,9 +634,9 @@ http://198.204.228.26/live/nxss.m3u8
 #EXTINF:-1 group-title="其他",CCTV怀旧剧场
 http://221.7.49.226:50085/tsfile/live/0017_6.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="其他",CCTV怀旧剧场
-http://fn.wsk-net.online:6008/relay/ysp-cctvhjjc.m3u8
-#EXTINF:-1 group-title="其他",CCTV怀旧剧场
 http://117.66.250.157:5003/relay/ysp-cctvhjjc.m3u8
+#EXTINF:-1 group-title="其他",CCTV怀旧剧场
+http://fn.wsk-net.online:6008/relay/ysp-cctvhjjc.m3u8
 #EXTINF:-1 group-title="其他",CCTV怀旧剧场
 http://198.204.228.26/live/hjjc.m3u8
 #EXTINF:-1 group-title="其他",CCTV电视指南
@@ -646,9 +646,9 @@ http://198.204.228.26/live/dszn.m3u8
 #EXTINF:-1 group-title="其他",CCTV第一剧场
 http://221.7.49.226:50085/tsfile/live/0018_4.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="其他",CCTV第一剧场
-http://fn.wsk-net.online:6008/relay/ysp-cctvdyjc.m3u8
-#EXTINF:-1 group-title="其他",CCTV第一剧场
 http://117.66.250.157:5003/relay/ysp-cctvdyjc.m3u8
+#EXTINF:-1 group-title="其他",CCTV第一剧场
+http://fn.wsk-net.online:6008/relay/ysp-cctvdyjc.m3u8
 #EXTINF:-1 group-title="其他",CCTV第一剧场
 http://198.204.228.26/live/dyjc.m3u8
 #EXTINF:-1 group-title="其他",CCTV风云剧场
@@ -686,19 +686,19 @@ http://116.77.33.98:44330/tsfile/live/1003_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="其他",CGTN
 http://ahmaslt.sohu.blog:8000/hls/20/index.m3u8
 #EXTINF:-1 group-title="其他",CGTN
-http://fn.wsk-net.online:6008/relay/ysp-cgtn.m3u8
-#EXTINF:-1 group-title="其他",CGTN
 https://0472.org/hls/cgtn.m3u8
 #EXTINF:-1 group-title="其他",CGTN
 http://114.228.118.193:7788/609017205
+#EXTINF:-1 group-title="其他",CGTN
+http://fn.wsk-net.online:6008/relay/ysp-cgtn.m3u8
 #EXTINF:-1 group-title="其他",CGTN
 http://mg.cttv.vip/609017205
 #EXTINF:-1 group-title="其他",CGTN俄语
 http://120.76.248.139/live/bfgd/4200000309.m3u8
 #EXTINF:-1 group-title="其他",CGTN俄语
-http://fn.wsk-net.online:6008/relay/ysp-cgtney.m3u8
-#EXTINF:-1 group-title="其他",CGTN俄语
 http://114.228.118.193:7788/609006446
+#EXTINF:-1 group-title="其他",CGTN俄语
+http://fn.wsk-net.online:6008/relay/ysp-cgtney.m3u8
 #EXTINF:-1 group-title="其他",CGTN俄语
 http://mg.cttv.vip/609006446
 #EXTINF:-1 group-title="其他",CGTN外语纪录
@@ -712,9 +712,9 @@ http://120.76.248.139/live/bfgd/4200000307.m3u8
 #EXTINF:-1 group-title="其他",CGTN法语
 http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8
 #EXTINF:-1 group-title="其他",CGTN法语
-http://fn.wsk-net.online:6008/relay/ysp-cgtnfy.m3u8
-#EXTINF:-1 group-title="其他",CGTN法语
 http://114.228.118.193:7788/609006476
+#EXTINF:-1 group-title="其他",CGTN法语
+http://fn.wsk-net.online:6008/relay/ysp-cgtnfy.m3u8
 #EXTINF:-1 group-title="其他",CGTN法语
 http://mg.cttv.vip/609006476
 #EXTINF:-1 group-title="其他",CGTN纪录
@@ -724,19 +724,19 @@ http://fn.wsk-net.online:6008/relay/ysp-cgtnwyjl.m3u8
 #EXTINF:-1 group-title="其他",CGTN西班牙语
 http://120.76.248.139/live/bfgd/4200000306.m3u8
 #EXTINF:-1 group-title="其他",CGTN西班牙语
-http://fn.wsk-net.online:6008/relay/ysp-cgtnxby.m3u8
-#EXTINF:-1 group-title="其他",CGTN西班牙语
 http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8
 #EXTINF:-1 group-title="其他",CGTN西班牙语
 http://114.228.118.193:7788/609006450
+#EXTINF:-1 group-title="其他",CGTN西班牙语
+http://fn.wsk-net.online:6008/relay/ysp-cgtnxby.m3u8
 #EXTINF:-1 group-title="其他",CGTN西班牙语
 http://mg.cttv.vip/609006450
 #EXTINF:-1 group-title="其他",CGTN阿拉伯语
 http://120.76.248.139/live/bfgd/4200000308.m3u8
 #EXTINF:-1 group-title="其他",CGTN阿拉伯语
-http://fn.wsk-net.online:6008/relay/ysp-cgtnalby.m3u8
-#EXTINF:-1 group-title="其他",CGTN阿拉伯语
 http://114.228.118.193:7788/609154345
+#EXTINF:-1 group-title="其他",CGTN阿拉伯语
+http://fn.wsk-net.online:6008/relay/ysp-cgtnalby.m3u8
 #EXTINF:-1 group-title="其他",CGTN阿拉伯语
 http://mg.cttv.vip/609154345
 #EXTINF:-1 group-title="其他",CHC家庭电影
@@ -950,11 +950,11 @@ http://cfss.cc/cdn/dy/80375313070.flv
 #EXTINF:-1 group-title="其他",中国黄金
 https://iptv.catvod.com/douyin/80375313070
 #EXTINF:-1 group-title="其他",中天新闻
-https://d2jc41c1shgcol.cloudfront.net/live/CtiNEWS1/playlist.m3u8
-#EXTINF:-1 group-title="其他",中天新闻
 https://my5353.com/ztxw
 #EXTINF:-1 group-title="其他",中天新闻
 https://surl.top/Qx8mNA
+#EXTINF:-1 group-title="其他",中天新闻
+https://d2jc41c1shgcol.cloudfront.net/live/CtiNEWS1/playlist.m3u8
 #EXTINF:-1 group-title="其他",中学生
 http://114.228.118.193:7788/708869532
 #EXTINF:-1 group-title="其他",中学生
@@ -1446,9 +1446,9 @@ http://mg.cttv.vip/637444975
 #EXTINF:-1 group-title="其他",国学频道
 http://123.12.8.224:85/tsfile/live/1020_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="其他",国学频道
-http://fn.wsk-net.online:6008/relay/ysp-gxpd.m3u8
-#EXTINF:-1 group-title="其他",国学频道
 http://117.66.250.157:5003/hntv-194
+#EXTINF:-1 group-title="其他",国学频道
+http://fn.wsk-net.online:6008/relay/ysp-gxpd.m3u8
 #EXTINF:-1 group-title="其他",国际少儿
 http://110.42.62.252:8080/live/sews.m3u8
 #EXTINF:-1 group-title="其他",城市之声广播
@@ -1916,33 +1916,33 @@ https://ngcdn009.cnr.cn/live/mzzs/index.m3u8
 #EXTINF:-1 group-title="其他",民视影剧
 http://iptv.4666888.xyz/iptv2A.php?id=53
 #EXTINF:-1 group-title="其他",民视新闻
-https://livedata.cloudokyo.cloud/hls/094041f3-7cb6-4dd1-a2e6-de1b1e6c8d29/hls_1080p/video.m3u8
-#EXTINF:-1 group-title="其他",民视新闻
 https://d2jc41c1shgcol.cloudfront.net/live/ftvnewsqt/playlist.m3u8
 #EXTINF:-1 group-title="其他",民视新闻
 http://211.72.174.95:8117/0.ts
+#EXTINF:-1 group-title="其他",民视新闻
+https://livedata.cloudokyo.cloud/hls/094041f3-7cb6-4dd1-a2e6-de1b1e6c8d29/hls_1080p/video.m3u8
 #EXTINF:-1 group-title="其他",民视综艺
 http://iptv.4666888.xyz/iptv2A.php?id=46
 #EXTINF:-1 group-title="其他",江夏综合
 http://59.175.226.142:280/gb28181/xwzh.m3u8
 #EXTINF:-1 group-title="其他",江苏体育
-http://221.226.51.220:50081/newlive/live/hls/21/live.m3u8
-#EXTINF:-1 group-title="其他",江苏体育
 http://106.52.119.159:1234/626064707
+#EXTINF:-1 group-title="其他",江苏体育
+http://221.226.51.220:50081/newlive/live/hls/21/live.m3u8
 #EXTINF:-1 group-title="其他",江苏国际
 http://114.228.118.193:7788/626064674
 #EXTINF:-1 group-title="其他",江苏国际
 http://106.52.119.159:1234/626064674
 #EXTINF:-1 group-title="其他",江苏城市
-http://221.226.51.220:50081/newlive/live/hls/19/live.m3u8
-#EXTINF:-1 group-title="其他",江苏城市
 http://106.52.119.159:1234/626064714
+#EXTINF:-1 group-title="其他",江苏城市
+http://221.226.51.220:50081/newlive/live/hls/19/live.m3u8
 #EXTINF:-1 group-title="其他",江苏城市频道
 http://114.228.118.193:7788/626064714
 #EXTINF:-1 group-title="其他",江苏影视
-http://221.226.51.220:50081/newlive/live/hls/22/live.m3u8
-#EXTINF:-1 group-title="其他",江苏影视
 http://106.52.119.159:1234/626064697
+#EXTINF:-1 group-title="其他",江苏影视
+http://221.226.51.220:50081/newlive/live/hls/22/live.m3u8
 #EXTINF:-1 group-title="其他",江苏影视频道
 http://114.228.118.193:7788/626064697
 #EXTINF:-1 group-title="其他",江苏教育
@@ -1952,9 +1952,9 @@ http://106.52.119.159:1234/628008321
 #EXTINF:-1 group-title="其他",江苏新闻
 http://106.52.119.159:1234/626064693
 #EXTINF:-1 group-title="其他",江苏综艺
-http://221.226.51.220:50081/newlive/live/hls/20/live.m3u8
-#EXTINF:-1 group-title="其他",江苏综艺
 http://106.52.119.159:1234/626065193
+#EXTINF:-1 group-title="其他",江苏综艺
+http://221.226.51.220:50081/newlive/live/hls/20/live.m3u8
 #EXTINF:-1 group-title="其他",江苏综艺频道
 http://114.228.118.193:7788/626065193
 #EXTINF:-1 group-title="其他",江苏音乐
@@ -2130,15 +2130,15 @@ https://ali-xwl.cztv.com/live/channel071080Pnew.m3u8
 #EXTINF:-1 group-title="其他",浙江新闻频道
 https://ali-xwl.cztv.com/live/channel07720Pnew.m3u8
 #EXTINF:-1 group-title="其他",浙江民生休闲
-https://ali-xwl.cztv.com/live/channel061080Pnew.m3u8
-#EXTINF:-1 group-title="其他",浙江民生休闲
 http://ali-xwl.cztv.com/live/channel061080Plxw.m3u8
+#EXTINF:-1 group-title="其他",浙江民生休闲
+https://ali-xwl.cztv.com/live/channel061080Pnew.m3u8
 #EXTINF:-1 group-title="其他",浙江民生休闲
 https://ali-xwl.cztv.com/live/channel06720Pnew.m3u8
 #EXTINF:-1 group-title="其他",浙江经济生活
-https://ali-xwl.cztv.com/live/channel031080Pnew.m3u8
-#EXTINF:-1 group-title="其他",浙江经济生活
 http://ali-xwl.cztv.com/live/channel031080Plxw.m3u8
+#EXTINF:-1 group-title="其他",浙江经济生活
+https://ali-xwl.cztv.com/live/channel031080Pnew.m3u8
 #EXTINF:-1 group-title="其他",浙江经济生活
 https://ali-xwl.cztv.com/live/channel03720Pnew.m3u8
 #EXTINF:-1 group-title="其他",浙江钱江

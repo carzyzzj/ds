@@ -1,0 +1,48 @@
+{
+  "schema_version": 8,
+  "sources": [
+    {
+      "name": "CCSH/IPTV",
+      "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/live.m3u",
+      "enabled": true,
+      "rights_status": "Public links; personal noncommercial use; broadcast rights not certified"
+    },
+    {
+      "name": "User IPv4 supplement",
+      "path": "config/supplemental.m3u",
+      "enabled": true,
+      "rights_status": "User supplied; broadcast rights not certified"
+    },
+    {
+      "name": "Guovin IPv4",
+      "url": "https://guovin.github.io/iptv-api/ipv4.m3u",
+      "enabled": true,
+      "rights_status": "Public playlist; stream redistribution rights not certified"
+    },
+    {
+      "name": "Best-fan IPTV",
+      "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all_status.m3u8",
+      "enabled": true,
+      "rights_status": "Public playlist; broadcast rights not certified"
+    },
+    {
+      "name": "hina-hk-mo-tw-live",
+      "url": "https://raw.githubusercontent.com/jamsluuuuu/iptv/refs/heads/main/china-hk-mo-tw-live.m3u",
+      "enabled": true,
+      "rights_status": "Public playlist; broadcast rights not certified"
+    },
+    {
+      "name": "bang359/dsj",
+      "urls": [
+        "https://raw.githubusercontent.com/bang359/dsj/main/dsj.txt",
+        "https://raw.githubusercontent.com/bang359/dsj/main/dsjcs.txt",
+        "https://raw.githubusercontent.com/bang359/dsj/main/dsjcs1.txt",
+        "https://raw.githubusercontent.com/bang359/dsj/main/iphone.txt",
+        "https://raw.githubusercontent.com/bang359/dsj/main/ku9.txt",
+        "https://raw.githubusercontent.com/bang359/dsj/main/yc.txt"
+      ],
+      "enabled": true,
+      "rights_status": "No explicit playlist license or per-stream authorization verified"
+    }
+  ]
+}

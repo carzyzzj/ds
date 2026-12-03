@@ -1,0 +1,24 @@
+{
+  "all_channels_sources": [
+    "bang359/dsj"
+  ],
+  "other_sources_scope": "config/channel-order.json",
+  "preferred_order": "config/channel-order.json",
+  "categories": {
+    "cctv": "央视",
+    "local": "地方台",
+    "hmt": "港澳台频道",
+    "international": "国际频道",
+    "other": "其他"
+  },
+  "deduplicate": "normalized channel name + exact URL",
+  "promo_filter": "PROMO_BLOCK_HOSTS + PROMO_BLOCK_PATH_KEYWORDS in daily.yml",
+  "probe": {
+    "enabled": true,
+    "concurrency": 32,
+    "timeout": 6,
+    "keep_unverified": true,
+    "max_lines_per_channel": 0
+  },
+  "on_source_failure": "retain previous complete playlists"
+}

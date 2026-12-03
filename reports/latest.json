@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-03T08:56:33.459788+00:00",
+  "time": "2026-12-03T09:03:06.787727+00:00",
   "status": "published",
   "policy": "dsj-all-other-sources-channel-list-five-categories-with-promo-filter-and-probe",
   "sources": [
@@ -15,11 +15,22 @@
       "mobile_blocked": 0
     },
     {
+      "source": "bang359/dsj / dsj.txt",
+      "scope": "all",
+      "entries": 376,
+      "added": 370,
+      "duplicates": 6,
+      "invalid": 1,
+      "filtered": 0,
+      "promo_blocked": 277,
+      "mobile_blocked": 0
+    },
+    {
       "source": "Best-fan IPTV / cn_all_status.m3u8",
       "scope": "channel-list",
       "entries": 368,
-      "added": 346,
-      "duplicates": 19,
+      "added": 322,
+      "duplicates": 43,
       "invalid": 0,
       "filtered": 3,
       "promo_blocked": 0,
@@ -29,42 +40,31 @@
       "source": "Guovin IPv4 / ipv4.m3u",
       "scope": "channel-list",
       "entries": 277,
-      "added": 157,
-      "duplicates": 45,
+      "added": 129,
+      "duplicates": 73,
       "invalid": 0,
       "filtered": 75,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
     {
-      "source": "bang359/dsj / dsj.txt",
-      "scope": "all",
-      "entries": 492,
-      "added": 426,
-      "duplicates": 66,
-      "invalid": 1,
-      "filtered": 0,
-      "promo_blocked": 161,
-      "mobile_blocked": 0
-    },
-    {
       "source": "CCSH/IPTV / live.m3u",
       "scope": "channel-list",
-      "entries": 4272,
-      "added": 1375,
+      "entries": 4244,
+      "added": 1353,
       "duplicates": 321,
       "invalid": 28,
-      "filtered": 2576,
-      "promo_blocked": 417,
+      "filtered": 2570,
+      "promo_blocked": 445,
       "mobile_blocked": 0
     },
     {
-      "source": "bang359/dsj / dsjcs1.txt",
+      "source": "bang359/dsj / iphone.txt",
       "scope": "all",
-      "entries": 1313,
-      "added": 1231,
-      "duplicates": 82,
-      "invalid": 3,
+      "entries": 105,
+      "added": 100,
+      "duplicates": 5,
+      "invalid": 0,
       "filtered": 0,
       "promo_blocked": 0,
       "mobile_blocked": 0
@@ -73,20 +73,20 @@
       "source": "bang359/dsj / dsjcs.txt",
       "scope": "all",
       "entries": 1260,
-      "added": 47,
-      "duplicates": 1213,
+      "added": 1172,
+      "duplicates": 88,
       "invalid": 3,
       "filtered": 0,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
     {
-      "source": "bang359/dsj / iphone.txt",
+      "source": "bang359/dsj / dsjcs1.txt",
       "scope": "all",
-      "entries": 105,
-      "added": 96,
-      "duplicates": 9,
-      "invalid": 0,
+      "entries": 1313,
+      "added": 102,
+      "duplicates": 1211,
+      "invalid": 3,
       "filtered": 0,
       "promo_blocked": 0,
       "mobile_blocked": 0
@@ -105,12 +105,23 @@
     {
       "source": "bang359/dsj / yc.txt",
       "scope": "all",
-      "entries": 640,
-      "added": 223,
+      "entries": 638,
+      "added": 221,
       "duplicates": 417,
       "invalid": 2,
       "filtered": 0,
-      "promo_blocked": 3,
+      "promo_blocked": 5,
+      "mobile_blocked": 0
+    },
+    {
+      "source": "Kimentanm/aptv / iptv.m3u",
+      "scope": "channel-list",
+      "entries": 120,
+      "added": 57,
+      "duplicates": 1,
+      "invalid": 0,
+      "filtered": 62,
+      "promo_blocked": 0,
       "mobile_blocked": 0
     },
     {
@@ -125,15 +136,15 @@
       "mobile_blocked": 0
     },
     {
-      "source": "Kimentanm/aptv / iptv.m3u",
-      "scope": "channel-list",
-      "entries": 120,
-      "added": 57,
-      "duplicates": 1,
+      "source": "YanG-1989/m3u 移动咪咕 / Gather.m3u",
+      "scope": "all",
+      "entries": 42,
+      "added": 42,
+      "duplicates": 0,
       "invalid": 0,
-      "filtered": 62,
+      "filtered": 0,
       "promo_blocked": 0,
-      "mobile_blocked": 0
+      "mobile_blocked": 81
     },
     {
       "source": "YueChan/Live / IPTV.m3u",
@@ -156,54 +167,34 @@
       "filtered": 1179,
       "promo_blocked": 0,
       "mobile_blocked": 0
-    },
-    {
-      "source": "YanG-1989/m3u 移动咪咕 / Gather.m3u",
-      "scope": "all",
-      "entries": 42,
-      "added": 42,
-      "duplicates": 0,
-      "invalid": 0,
-      "filtered": 0,
-      "promo_blocked": 0,
-      "mobile_blocked": 81
     }
   ],
-  "total_channels": 1171,
-  "new_channels": 1036,
-  "total_lines": 2184,
+  "total_channels": 1118,
+  "new_channels": 983,
+  "total_lines": 4156,
   "categories": {
     "cctv": {
       "channels": 35,
-      "lines": 276
+      "lines": 894
     },
     "local": {
       "channels": 68,
-      "lines": 453
+      "lines": 1401
     },
     "hmt": {
       "channels": 17,
-      "lines": 135
+      "lines": 247
     },
     "international": {
       "channels": 113,
-      "lines": 124
+      "lines": 131
     },
     "other": {
-      "channels": 938,
-      "lines": 1196
+      "channels": 885,
+      "lines": 1483
     }
   },
   "probe": {
-    "enabled": true,
-    "concurrency": 48,
-    "timeout": 4,
-    "total": 4181,
-    "alive": 2200,
-    "dead": 454,
-    "unverified": 56,
-    "unsupported": 93,
-    "forbidden": 132,
-    "unreachable": 1246
+    "enabled": false
   }
 }

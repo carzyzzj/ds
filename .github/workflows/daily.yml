@@ -50,11 +50,11 @@ jobs:
           from pathlib import Path
 
           # ===================== 可调参数 =====================
-          PROBE_ENABLED = True              # 是否对采集到的线路做连通性探测
+          PROBE_ENABLED = False             # 不做连通性检测，只整合并过滤推广/广告/恶意链接
           PROBE_CONCURRENCY = 32            # 探测并发数
           PROBE_TIMEOUT = 6                 # 单条线路探测超时（秒）
           KEEP_UNVERIFIED = True            # 不确定状态（forbidden / 超时 / 4xx 非致命 / 跳转未终止）是否保留为兜底
-          MAX_LINES_PER_CHANNEL = 8          # 每个频道最多保留几条线路；0 = 不限
+          MAX_LINES_PER_CHANNEL = 0          # 每个频道最多保留几条线路；0 = 不限
           UPSTREAM_FETCH_CONCURRENCY = 4    # 上游源抓取并发数
           UPSTREAM_RETRY = 1                # 上游源抓取失败重试次数
           PROBE_USER_AGENT = 'my-tv-sources/4.0'
@@ -63,34 +63,52 @@ jobs:
           CATEGORIES = [('cctv', '央视'), ('local', '地方台'), ('hmt', '港澳台频道'),
                         ('international', '国际频道'), ('other', '其他')]
 
-          # --- Promo / redirect-wrapper filter ---
-          PROMO_BLOCK_HOSTS = {
-              'a',                                 # http://A/ku9/js/web.js?... （假 host，JS 跳转壳）
-              'kkk.jjjj.jiduo.me',                 # /api.php?n=tttt&id=...&tk=... token 聚合
-              'kkk.888.3116598.xyz',               # 同一套 API 的镜像域名
-              'cdn6.bkpcp.top',                    # /tl/tuiliu.php 推流跳转脚本
-              'go.bkpcp.top',                      # /mg/ 跳转网关
-              'm.061899.xyz',                      # /mg/ 镜像网关
-              'php.jdshipin.com',                  # /TVOD/iptv.php 网页聚合站
-          }
+          # --- Promo / ad / redirect-wrapper filter ---
+          # 按可注册域族拦截，子域名任意变化都能覆盖
+          PROMO_BLOCK_DOMAINS = (
+              'jiduo.me',                          # /api.php?n=tttt token 聚合
+              '3116598.xyz',                       # 同一套 API 的镜像域名
+              'bkpcp.top',                         # /tl/tuiliu.php 推流跳转脚本
+              '061899.xyz',                        # /mg/ 镜像网关
+              'jdshipin.com',                      # /TVOD/iptv.php 网页聚合站
+              'gongdian.top',                      # 同类跳转壳
+          )
           PROMO_BLOCK_PATH_KEYWORDS = (
               '/ku9/js/web.js',                    # 指向网页的 JS 壳
               'tuiliu.php',                        # 推流跳转脚本
+              '/tvod/iptv.php',                    # 网页聚合站入口
           )
+          PROMO_BLOCK_QUERY = ('n=tttt',)
           # 移动/咪咕系特征：广东移动宽带上首包最快，海外机房探测会误判为超时，故单独加权
           MOBILE_HINT = re.compile(r'migu|mcdn|gslb|chinamobile|139\.com|tsfile|:9901|:9906', re.I)
 
 
-          def is_promo_url(url):
+          def is_promo_url(url, depth=0):
+              """识别推广/广告/跳转包装链接：域族 + 路径 + 查询签名 + 假主机名 + 片段递归。"""
+              if depth > 3:
+                  return False
               try:
                   u = urllib.parse.urlparse(url)
               except Exception:
                   return True
+              scheme = (u.scheme or '').lower()
               host = (u.hostname or '').lower()
-              if host in PROMO_BLOCK_HOSTS:
+              if scheme in ('http', 'https'):
+                  if not host or ('.' not in host and ':' not in host):
+                      return True                      # http://A/... 这类假主机名
+                  for block in PROMO_BLOCK_DOMAINS:
+                      if host == block or host.endswith('.' + block):
+                          return True
+              path = (u.path or '').lower()
+              if any(kw in path for kw in PROMO_BLOCK_PATH_KEYWORDS):
                   return True
-              path = u.path or ''
-              return any(kw in path for kw in PROMO_BLOCK_PATH_KEYWORDS)
+              query = (u.query or '').lower()
+              if any(sig in query for sig in PROMO_BLOCK_QUERY):
+                  return True
+              fragment = (u.fragment or '').strip()
+              if fragment.lower().startswith(('http://', 'https://')) and is_promo_url(fragment, depth + 1):
+                  return True
+              return False
 
 
           def is_mobile_line(url):

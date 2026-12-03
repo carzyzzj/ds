@@ -77,6 +77,8 @@ jobs:
               '/ku9/js/web.js',                    # 指向网页的 JS 壳
               'tuiliu.php',                        # 推流跳转脚本
           )
+          # 移动/咪咕系特征：广东移动宽带上首包最快，海外机房探测会误判为超时，故单独加权
+          MOBILE_HINT = re.compile(r'migu|mcdn|gslb|chinamobile|139\.com|tsfile|:9901|:9906', re.I)
 
 
           def is_promo_url(url):
@@ -89,6 +91,17 @@ jobs:
                   return True
               path = u.path or ''
               return any(kw in path for kw in PROMO_BLOCK_PATH_KEYWORDS)
+
+
+          def is_mobile_line(url):
+              """识别移动/咪咕系线路。这类源在移动宽带上最快，但在 GitHub 海外机房常被判超时。"""
+              if MOBILE_HINT.search(url):
+                  return True
+              try:
+                  host = (urllib.parse.urlparse(url).hostname or '')
+              except Exception:
+                  return False
+              return bool(re.match(r'^120\.', host))
 
 
           def normalize(name):
@@ -253,10 +266,10 @@ jobs:
               canonical = {key(n): n for g in groups for n in g['channels']}
               channels = {}
               stats = []
-              for label, text, include_all in resources:
+              for label, text, include_all, mobile_only in resources:
                   stat = {'source': label, 'scope': 'all' if include_all else 'channel-list',
                           'entries': 0, 'added': 0, 'duplicates': 0, 'invalid': 0,
-                          'filtered': 0, 'promo_blocked': 0}
+                          'filtered': 0, 'promo_blocked': 0, 'mobile_blocked': 0}
                   for original, url, meta, group in parse(text):
                       name = normalize(original)
                       if not name or not re.fullmatch(r'(?:https?|rtsp|rtmp|udp|rtp)://[^\s]+', url, re.I):
@@ -264,6 +277,9 @@ jobs:
                           continue
                       if is_promo_url(url):
                           stat['promo_blocked'] += 1
+                          continue
+                      if mobile_only and not is_mobile_line(url):
+                          stat['mobile_blocked'] += 1
                           continue
                       stat['entries'] += 1
                       ident = key(name)
@@ -318,7 +334,8 @@ jobs:
                           st = pr.get('status', 'unknown')
                           alive_rank = 0 if st == 'alive' else 1
                           ttfb = pr.get('ttfb_ms', -1)
-                          return (alive_rank, ttfb if ttfb and ttfb > 0 else 9_999_999)
+                          mobile_rank = 0 if is_mobile_line(ln[1]) else 1
+                          return (mobile_rank, alive_rank, ttfb if ttfb and ttfb > 0 else 9_999_999)
                       kept.sort(key=sort_key)
                       if MAX_LINES_PER_CHANNEL > 0:
                           kept = kept[:MAX_LINES_PER_CHANNEL]
@@ -360,7 +377,8 @@ jobs:
                           label = source['name'] + ' / ' + target.rsplit('/', 1)[-1]
                           try:
                               text = fut.result()
-                              resources.append((label, text, source['name'] == 'bang359/dsj'))
+                              include_all = source.get('scope') == 'all' or source['name'] == 'bang359/dsj'
+                              resources.append((label, text, include_all, bool(source.get('mobile_only'))))
                               hashes[target] = hashlib.sha256(text.encode('utf-8')).hexdigest()
                           except Exception as e:  # noqa: BLE001
                               fetch_errors.append({'source': label, 'reason': str(e)})

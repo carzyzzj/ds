@@ -61,6 +61,14 @@
       "url": "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u",
       "enabled": true,
       "rights_status": "Public playlist; broadcast rights not certified"
+    },
+    {
+      "name": "YanG-1989/m3u 移动咪咕",
+      "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
+      "enabled": true,
+      "scope": "all",
+      "mobile_only": true,
+      "rights_status": "Public playlist; broadcast rights not certified"
     }
   ]
 }

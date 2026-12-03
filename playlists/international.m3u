@@ -1,8 +1,4 @@
 #EXTM3U
-#EXTINF:-1 group-title="国际频道",14
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=14
-#EXTINF:-1 group-title="国际频道",4K
-http://114.241.105.149:85/tsfile/live/21/1021_1.m3u8?key=txiptv
 #EXTINF:-1 group-title="国际频道",ABN TV
 https://vod2.abn.co.kr/IPHONE/abn.m3u8
 #EXTINF:-1 group-title="国际频道",ANTV
@@ -35,12 +31,12 @@ http://iptv.4666888.xyz/iptv2A.php?id=3
 https://video.bread-tv.com:8091/hls-live24/online/index.m3u8
 #EXTINF:-1 group-title="国际频道",BTN
 http://btn.nowcdn.co.kr/btn/btnlive01/playlist.m3u8
-#EXTINF:-1 group-title="国际频道",C
-http://112.175.51.214:1935/live/myStream/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",CGNTV South Korea
 https://du35ivadp6cxj.cloudfront.net/out/v1/81781d23cbbf490990b2aa9181d4ce19/CGNWebLiveKR.m3u8
 #EXTINF:-1 group-title="国际频道",Channel [V]
 http://116.77.33.98:44330/tsfile/live/1010_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 group-title="国际频道",China Plus Radio
+https://sk.cri.cn/am846.m3u8
 #EXTINF:-1 group-title="国际频道",CJB
 http://1.222.207.80:1935/live/cjbtv/chunklist_w1357270949.m3u8
 #EXTINF:-1 group-title="国际频道",CJ OnStyle
@@ -51,8 +47,10 @@ https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m
 https://ds2c506obo7m8.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-7zjq3tdqasbg8/51afc09f-23c7-44d8-b866-8c4669d00460/0.m3u8
 #EXTINF:-1 group-title="国际频道",CPBC
 http://onair1.cpbc.co.kr:1935/tv/smil:live.smil/playlist.m3u8
-#EXTINF:-1 group-title="国际频道",dsjcs.de5.net
-https://gh-proxy.org/https://github.com/bang359/dsj/raw/main/dashang.mp4
+#EXTINF:-1 group-title="国际频道",DAZN1
+rtmp://f13h.mine.nu/sat/tv731
+#EXTINF:-1 group-title="国际频道",DAZN2
+rtmp://f13h.mine.nu/sat/tv741
 #EXTINF:-1 group-title="国际频道",EBS+2
 http://ebsonairios.ebs.co.kr/plus2tablet500k/tablet500k/plus2tablet500k.index.m3u8
 #EXTINF:-1 group-title="国际频道",EBS-KIDS

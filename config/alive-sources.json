@@ -5,14 +5,14 @@
   "max_routes_per_channel": 0,
   "sources": [
     {
-      "name": "IPTV 592020 精选",
-      "url": "https://iptv.592020.dpdns.org/q?c=RAtCsCfkXR&i=0&r=0",
+      "name": "1905",
+      "url": "https://casa1905.592020.dpdns.org/interface.m3u",
       "enabled": true
     },
     {
-      "name": "示例：本地文件源（默认关闭，填好 path 后把 enabled 改成 true）",
-      "path": "config/supplemental.m3u",
-      "enabled": false
+      "name": "ipcheck",
+      "path": "https://ipcheck.592020.dpdns.org/q?c=FB6255Hedp&i=0&r=0",
+      "enabled": true
     }
   ]
 }

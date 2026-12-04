@@ -506,6 +506,11 @@ jobs:
         # 失败时保留上一次的 alive.m3u，不阻断主流程。
         continue-on-error: true
         run: python scripts/fetch_alive.py
+      - name: Build GitHub-proxy copies of playlists
+        # 为每个列表额外生成 *-proxy.m3u：GitHub 直链统一改写为「代理前缀 + 原地址」，
+        # 方便国内网络加载台标和托管在 GitHub 上的地址；原文件保持原样。
+        continue-on-error: true
+        run: python scripts/build_proxy.py
       - name: Publish playlists and report
         run: |
           cat reports/latest.json >> "$GITHUB_STEP_SUMMARY"

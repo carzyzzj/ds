@@ -464,7 +464,7 @@ jobs:
                       'on_source_failure': 'retain previous complete playlists',
                   }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
                   report.update(status='published', **details)
-                  # README 不再自动生成：内容已清空，避免每日任务写回
+                  # README 为静态免责声明，不由任务生成、也不改写
               except Exception as error:  # noqa: BLE001
                   report['reason'] = str(error)
               Path('reports/latest.json').write_text(

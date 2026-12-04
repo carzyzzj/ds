@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-04T10:11:48.818463+00:00",
+  "time": "2026-12-04T10:19:32.912345+00:00",
   "status": "published",
   "policy": "dsj-all-other-sources-channel-list-five-categories-with-promo-filter-no-probe",
   "sources": [
@@ -15,22 +15,22 @@
       "mobile_blocked": 0
     },
     {
-      "source": "CCSH/IPTV / live.m3u",
+      "source": "Guovin IPv4 / ipv4.m3u",
       "scope": "channel-list",
-      "entries": 4263,
-      "added": 1600,
-      "duplicates": 70,
-      "invalid": 28,
-      "filtered": 2593,
-      "promo_blocked": 445,
+      "entries": 277,
+      "added": 188,
+      "duplicates": 14,
+      "invalid": 0,
+      "filtered": 75,
+      "promo_blocked": 0,
       "mobile_blocked": 0
     },
     {
       "source": "Best-fan IPTV / cn_all_status.m3u8",
       "scope": "channel-list",
       "entries": 408,
-      "added": 297,
-      "duplicates": 107,
+      "added": 349,
+      "duplicates": 55,
       "invalid": 0,
       "filtered": 4,
       "promo_blocked": 0,
@@ -40,11 +40,22 @@
       "source": "bang359/dsj / dsj.txt",
       "scope": "all",
       "entries": 376,
-      "added": 257,
-      "duplicates": 119,
+      "added": 319,
+      "duplicates": 57,
       "invalid": 1,
       "filtered": 0,
       "promo_blocked": 277,
+      "mobile_blocked": 0
+    },
+    {
+      "source": "CCSH/IPTV / live.m3u",
+      "scope": "channel-list",
+      "entries": 4263,
+      "added": 1332,
+      "duplicates": 338,
+      "invalid": 28,
+      "filtered": 2593,
+      "promo_blocked": 445,
       "mobile_blocked": 0
     },
     {
@@ -59,6 +70,17 @@
       "mobile_blocked": 0
     },
     {
+      "source": "vbskycn/iptv IPv4 / iptv4.m3u",
+      "scope": "channel-list",
+      "entries": 319,
+      "added": 9,
+      "duplicates": 18,
+      "invalid": 0,
+      "filtered": 292,
+      "promo_blocked": 0,
+      "mobile_blocked": 0
+    },
+    {
       "source": "bang359/dsj / dsjcs1.txt",
       "scope": "all",
       "entries": 1280,
@@ -66,17 +88,6 @@
       "duplicates": 1184,
       "invalid": 36,
       "filtered": 0,
-      "promo_blocked": 0,
-      "mobile_blocked": 0
-    },
-    {
-      "source": "Guovin IPv4 / ipv4.m3u",
-      "scope": "channel-list",
-      "entries": 277,
-      "added": 34,
-      "duplicates": 168,
-      "invalid": 0,
-      "filtered": 75,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
@@ -100,28 +111,6 @@
       "invalid": 7,
       "filtered": 0,
       "promo_blocked": 5,
-      "mobile_blocked": 0
-    },
-    {
-      "source": "vbskycn/iptv IPv4 / iptv4.m3u",
-      "scope": "channel-list",
-      "entries": 337,
-      "added": 7,
-      "duplicates": 30,
-      "invalid": 0,
-      "filtered": 300,
-      "promo_blocked": 0,
-      "mobile_blocked": 0
-    },
-    {
-      "source": "Kimentanm/aptv / iptv.m3u",
-      "scope": "channel-list",
-      "entries": 120,
-      "added": 65,
-      "duplicates": 2,
-      "invalid": 0,
-      "filtered": 53,
-      "promo_blocked": 0,
       "mobile_blocked": 0
     },
     {
@@ -156,6 +145,17 @@
       "filtered": 0,
       "promo_blocked": 0,
       "mobile_blocked": 81
+    },
+    {
+      "source": "Kimentanm/aptv / iptv.m3u",
+      "scope": "channel-list",
+      "entries": 120,
+      "added": 65,
+      "duplicates": 2,
+      "invalid": 0,
+      "filtered": 53,
+      "promo_blocked": 0,
+      "mobile_blocked": 0
     }
   ],
   "total_channels": 964,

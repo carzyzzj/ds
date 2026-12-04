@@ -481,7 +481,7 @@ jobs:
           cat reports/latest.json >> "$GITHUB_STEP_SUMMARY"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md config playlists reports/latest.json reports/source-state.json
+          git add README.md config playlists reports/latest.json reports/source-state.json reports/alive-state.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update DSJ all and listed source channels [skip ci]'
             git push

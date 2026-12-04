@@ -30,7 +30,9 @@ from pathlib import Path
 
 DEFAULT_CONFIG = 'config/alive-sources.json'
 DEFAULT_OUTPUT = 'playlists/alive.m3u'
-DEFAULT_MIN_LINES = 200
+DEFAULT_STATE = 'reports/alive-state.json'
+DEFAULT_MIN_LINES = 30        # 没有历史记录时的绝对下限
+DEFAULT_MIN_RATIO = 0.5       # 本次结果不足「各源历史合计 × 该比例」即视为异常
 USER_AGENT = 'my-tv-sources/4.0 (+alive-fetch)'
 TIMEOUT = 30
 RETRY = 2
@@ -314,12 +316,49 @@ def load_config(path: str):
     return data, sources
 
 
+def source_label(source: dict) -> str:
+    return (source.get('name') or source.get('url') or source.get('path') or 'unnamed').strip()
+
+
+def load_state(path: Path) -> dict:
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        if isinstance(data, dict) and isinstance(data.get('sources'), dict):
+            return data
+    except Exception:  # noqa: BLE001
+        pass
+    return {'sources': {}}
+
+
+def save_state(path: Path, stats: list, total: int) -> None:
+    # 合并写入：用 --only 只跑部分源时，不要抹掉其他源的历史
+    known = dict(load_state(path).get('sources', {}))
+    known.update({stat['source']: stat['added'] for stat in stats if not stat['error']})
+    data = {'sources': known,
+            'expected': sum(known.values()),
+            'total': total,
+            'updated': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n',
+                    encoding='utf-8', newline='\n')
+
+
+def threshold(sources: list, state: dict, min_ratio: float, floor: int):
+    """按源比例算期望值：只统计当前启用、且有历史记录的源。"""
+    history = state.get('sources', {})
+    expected = sum(int(history.get(source_label(s), 0) or 0) for s in sources)
+    if expected > 0:
+        return max(1, int(round(expected * min_ratio))), expected
+    return floor, 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description='从订阅提取直播源，生成 playlists/alive.m3u')
     parser.add_argument('--config', default=DEFAULT_CONFIG, help='源清单（默认 %s）' % DEFAULT_CONFIG)
     parser.add_argument('--url', help='临时单源地址，给了就不读配置文件')
     parser.add_argument('--output', help='输出文件，默认取配置里的 output')
-    parser.add_argument('--min-lines', type=int, help='低于该条数视为异常，保留旧文件')
+    parser.add_argument('--min-ratio', type=float, help='本次结果不足「历史合计 × 该比例」视为异常')
+    parser.add_argument('--min-lines', type=int, help='没有历史记录时的绝对下限')
     parser.add_argument('--max-routes', type=int, help='每个频道最多保留几条线路，0 = 不限')
     parser.add_argument('--only', action='append', default=[],
                         help='只跑名字包含该关键字的源，可重复')
@@ -328,8 +367,6 @@ def main(argv=None) -> int:
     if args.url:
         config = {}
         sources = [{'name': '临时源', 'url': args.url}]
-        if args.min_lines is not None:
-            config['min_lines'] = args.min_lines
     else:
         try:
             config, sources = load_config(args.config)
@@ -345,10 +382,13 @@ def main(argv=None) -> int:
         return 1
 
     output = Path(args.output or config.get('output') or DEFAULT_OUTPUT)
-    min_lines = args.min_lines if args.min_lines is not None else int(
+    min_ratio = args.min_ratio if args.min_ratio is not None else float(
+        config.get('min_ratio', DEFAULT_MIN_RATIO))
+    floor = args.min_lines if args.min_lines is not None else int(
         config.get('min_lines') or DEFAULT_MIN_LINES)
     max_routes = args.max_routes if args.max_routes is not None else int(
         config.get('max_routes_per_channel') or 0)
+    state_path = Path(config.get('state') or DEFAULT_STATE)
 
     channels, stats = collect(sources)
     if not channels:
@@ -357,13 +397,26 @@ def main(argv=None) -> int:
 
     content, counts, multi = render(channels, max_routes)
     total_routes = sum(counts.values())
-    if total_routes < min_lines:
-        print('[alive] 仅解析到 %d 条，低于阈值 %d，保留原文件'
-              % (total_routes, min_lines), file=sys.stderr)
+
+    # 按源比例校验：期望值 = 各启用源上次收录条数之和；没有历史时退回绝对下限
+    state = load_state(state_path)
+    required, expected = threshold(sources, state, min_ratio, floor)
+    failed = [s['source'] for s in stats if s['error']]
+    if total_routes < required:
+        if expected:
+            reason = '本次 %d 条，不足历史合计 %d × %.0f%% = %d 条' % (
+                total_routes, expected, min_ratio * 100, required)
+        else:
+            reason = '本次 %d 条，低于绝对下限 %d 条' % (total_routes, floor)
+        print('[alive] %s，保留原文件 %s' % (reason, output), file=sys.stderr)
+        for stat in stats:
+            if stat['error']:
+                print('[alive]   失败源 %s：%s' % (stat['source'], stat['error']), file=sys.stderr)
         return 1
 
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(content, encoding='utf-8', newline='\n')
+    save_state(state_path, stats, total_routes)
 
     for stat in stats:
         if stat['error']:
@@ -376,6 +429,9 @@ def main(argv=None) -> int:
         print('[alive] 分类：%s' % summary)
     print('[alive] 频道 %d 个（其中 %d 个有多条线路），线路 %d 条 → %s（%d 字节，未做连通性探测）'
           % (len(channels), multi, total_routes, output, output.stat().st_size))
+    if failed:
+        print('[alive] 有 %d 个源失败，本次结果仍达标（期望 ≥ %d 条）：%s'
+              % (len(failed), required, ', '.join(failed)))
     return 0
 
 

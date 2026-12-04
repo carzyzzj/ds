@@ -9,7 +9,9 @@ GitHub 代理线路，任意一条能用即可，内容完全一致。
     1. gh-proxy.com     ~1.7s
     2. gh-proxy.org     ~2.4s
     3. ghproxy.net      ~2-9s
-    4. jsDelivr CDN     ~3.0s（走 gh/ 路径，缓存约 12 小时）
+
+不使用 jsDelivr：它会把这个公开仓库全量镜像到 cdn.jsdelivr.net，等于多一个
+长期缓存的公开入口，本仓库只作自用，不额外扩散。
 
 已排除：
     ghfast.top / mirror.ghproxy.com / gh.llkk.cc / ghproxy.cc  长期超时
@@ -30,14 +32,12 @@ from pathlib import Path
 REPO = 'carzyzzj/ds'
 BRANCH = 'main'
 RAW = 'https://raw.githubusercontent.com/%s/refs/heads/%s/playlists/%%s.m3u' % (REPO, BRANCH)
-JSDELIVR = 'https://cdn.jsdelivr.net/gh/%s@%s/playlists/%%s.m3u' % (REPO, BRANCH)
 
 # (线路名, 地址模板)；模板里 %s 是列表名（不带扩展名）
 ROUTES = (
     ('gh-proxy.com', 'https://gh-proxy.com/' + RAW),
     ('gh-proxy.org', 'https://gh-proxy.org/' + RAW),
     ('ghproxy.net', 'https://ghproxy.net/' + RAW),
-    ('jsDelivr', JSDELIVR),
 )
 
 # 输出顺序与显示名

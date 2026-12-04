@@ -482,7 +482,8 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_alive.py
       - name: Rebuild playlists/proxy.m3u subscription index
-        # 跟着列表文件自动重建订阅地址汇总，列表增删或改名都不会失效
+        # 跟着列表文件自动重建订阅地址汇总：先实测各 GitHub 代理，按速度取最快的 3 条，
+        # 全部不通时回退到内置顺序，不会阻断发布。
         run: python scripts/build_proxy_links.py
       - name: Publish playlists and report
         run: |

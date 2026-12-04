@@ -24,6 +24,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -31,6 +32,7 @@ from pathlib import Path
 DEFAULT_CONFIG = 'config/alive-sources.json'
 DEFAULT_OUTPUT = 'playlists/alive.m3u'
 DEFAULT_STATE = 'reports/alive-state.json'
+DEFAULT_ALIASES = 'config/alive-aliases.json'
 DEFAULT_MIN_LINES = 30        # 没有历史记录时的绝对下限
 DEFAULT_MIN_RATIO = 0.5       # 本次结果不足「各源历史合计 × 该比例」即视为异常
 USER_AGENT = 'my-tv-sources/4.0 (+alive-fetch)'
@@ -50,7 +52,7 @@ GROUP_RE = re.compile(r'group-title="([^"]*)"', re.I)
 NAME_RE = re.compile(r'^(?P<head>[^,]*),(?P<name>.*)$')
 
 # 输出顺序：央视 → 卫视 → 地方台 → 港澳台 → 国际 → 其他
-GROUP_ORDER = ('央视', '卫视', '地方台', '港澳台频道', '国际频道', '其他')
+GROUP_ORDER = ('央视', '央视频', '卫视', '地方台', '港澳台频道', '国际频道', '其他')
 URL_SCHEMES = ('http://', 'https://', 'rtmp://', 'rtsp://', 'rtp://', 'udp://', 'rtp2://')
 EXTRA_PREFIX = ('#EXTVLCOPT', '#EXTHTTP', '#KODIPROP', '#EXTVLC')
 
@@ -215,9 +217,14 @@ def parse(text: str):
     return parse_m3u(text) if '#EXTM3U' in head else parse_txt(text)
 
 
-def group_of(meta: str) -> str:
+def group_of(meta: str, name: str = '') -> str:
+    """分类以台名为准做一次纠偏：xx卫视归卫视，央视频并回央视。"""
     match = GROUP_RE.search(meta)
     group = (match.group(1) if match else '').strip()
+    if name.endswith('卫视'):
+        return '卫视'
+    if group in ('央视', '央视频'):
+        return '央视'
     return group or '其他'
 
 
@@ -226,17 +233,160 @@ def name_key(name: str) -> str:
     return re.sub(r'\s+', '', name).casefold()
 
 
+# ---------------- 台名归一 ----------------
+# 省级行政区顺序，用于分组排序
+PROVINCES = (
+    '北京', '天津', '河北', '山西', '内蒙古', '辽宁', '吉林', '黑龙江',
+    '上海', '江苏', '浙江', '安徽', '福建', '江西', '山东', '河南',
+    '湖北', '湖南', '广东', '广西', '海南', '重庆', '四川', '贵州',
+    '云南', '西藏', '陕西', '甘肃', '青海', '宁夏', '新疆',
+    '香港', '澳门', '台湾',
+)
+PROVINCE_ALIAS = {'内蒙': '内蒙古', '黑龙江省': '黑龙江'}
+
+CITIES = {
+    '广东': ('广州', '深圳', '珠海', '汕头', '佛山', '韶关', '湛江', '肇庆', '江门', '茂名',
+             '惠州', '梅州', '汕尾', '河源', '阳江', '清远', '东莞', '中山', '潮州', '揭阳', '云浮'),
+    '浙江': ('杭州', '宁波', '温州', '嘉兴', '湖州', '绍兴', '金华', '衢州', '舟山', '台州', '丽水'),
+    '江苏': ('南京', '无锡', '徐州', '常州', '苏州', '南通', '连云港', '淮安', '盐城', '扬州',
+             '镇江', '泰州', '宿迁'),
+    '湖北': ('武汉', '黄石', '十堰', '宜昌', '襄阳', '鄂州', '荆门', '孝感', '荆州', '黄冈',
+             '咸宁', '随州', '恩施', '江夏', '麻城', '长阳'),
+    '湖南': ('长沙', '株洲', '湘潭', '衡阳', '邵阳', '岳阳', '常德', '张家界', '益阳', '郴州',
+             '永州', '怀化', '娄底'),
+    '山东': ('济南', '青岛', '淄博', '枣庄', '东营', '烟台', '潍坊', '济宁', '泰安', '威海',
+             '日照', '临沂', '德州', '聊城', '滨州', '菏泽'),
+    '河南': ('郑州', '开封', '洛阳', '平顶山', '安阳', '鹤壁', '新乡', '焦作', '濮阳', '许昌',
+             '漯河', '三门峡', '南阳', '商丘', '信阳', '周口', '驻马店'),
+    '安徽': ('合肥', '芜湖', '蚌埠', '淮南', '马鞍山', '淮北', '铜陵', '安庆', '黄山', '滁州',
+             '阜阳', '宿州', '六安', '亳州', '池州', '宣城'),
+    '福建': ('福州', '厦门', '莆田', '三明', '泉州', '漳州', '南平', '龙岩', '宁德'),
+    '江西': ('南昌', '景德镇', '萍乡', '九江', '新余', '鹰潭', '赣州', '吉安', '宜春', '抚州', '上饶'),
+    '广西': ('南宁', '柳州', '桂林', '梧州', '北海', '防城港', '钦州', '贵港', '玉林', '百色',
+             '贺州', '河池', '来宾', '崇左'),
+    '四川': ('成都', '自贡', '攀枝花', '泸州', '德阳', '绵阳', '广元', '遂宁', '内江', '乐山',
+             '南充', '眉山', '宜宾', '广安', '达州', '雅安'),
+    '陕西': ('西安', '铜川', '宝鸡', '咸阳', '渭南', '延安', '汉中', '榆林', '安康', '商洛'),
+    '河北': ('石家庄', '唐山', '秦皇岛', '邯郸', '邢台', '保定', '张家口', '承德', '沧州', '廊坊', '衡水'),
+    '山西': ('太原', '大同', '阳泉', '长治', '晋城', '朔州', '晋中', '运城', '忻州', '临汾', '吕梁'),
+    '辽宁': ('沈阳', '大连', '鞍山', '抚顺', '本溪', '丹东', '锦州', '营口', '阜新', '辽阳',
+             '盘锦', '铁岭', '朝阳', '葫芦岛'),
+    '吉林': ('长春', '吉林', '四平', '辽源', '通化', '白山', '松原', '白城', '延边'),
+    '黑龙江': ('哈尔滨', '齐齐哈尔', '鸡西', '鹤岗', '双鸭山', '大庆', '伊春', '佳木斯',
+               '七台河', '牡丹江', '黑河', '绥化'),
+    '内蒙古': ('呼和浩特', '包头', '乌海', '赤峰', '通辽', '鄂尔多斯', '呼伦贝尔', '巴彦淖尔',
+               '乌兰察布', '兴安盟', '锡林郭勒', '阿拉善'),
+    '新疆': ('乌鲁木齐', '克拉玛依', '吐鲁番', '哈密', '喀什', '伊犁', '阿克苏', '和田',
+             '石河子', '奎屯', '可克达拉', '五家渠', '阿拉尔', '图木舒克'),
+    '云南': ('昆明', '曲靖', '玉溪', '保山', '昭通', '丽江', '普洱', '临沧', '大理'),
+    '贵州': ('贵阳', '六盘水', '遵义', '安顺', '毕节', '铜仁'),
+    '西藏': ('拉萨', '日喀则', '昌都', '林芝', '山南', '那曲', '阿里'),
+    '甘肃': ('兰州', '天水', '白银', '酒泉', '张掖', '武威', '平凉', '庆阳', '定西', '陇南'),
+    '青海': ('西宁', '海东'),
+    '宁夏': ('银川', '石嘴山', '吴忠', '固原', '中卫'),
+    '海南': ('海口', '三亚', '儋州'),
+}
+
+# 地域词表：省份优先，城市次之；长词优先匹配（苏州 先于 江苏）
+REGION_RANK = {}
+for _index, _province in enumerate(PROVINCES):
+    REGION_RANK[_province] = (_index, 0)
+    for _city in CITIES.get(_province, ()):
+        if _city != _province:
+            REGION_RANK.setdefault(_city, (_index, 1))
+REGIONS = tuple(sorted(REGION_RANK, key=len, reverse=True))
+
+# 明显是推广 / 无效的台名
+JUNK_NAME_WORDS = ('口令', '官网', '加群', '微信', '公众号', '二维码', '扫码',
+                   '客服', '关注', '订阅', '@', 'http', 'www.', '点击')
+JUNK_EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u2B00-\u2BFF]')
+QUALITY_TAG = re.compile(
+    r'[\(\[]\s*(?:[1-9]\d{2,3}[piP]|[48]K|HD|FHD|UHD|SD|高清|超高清|蓝光|Not\s*24/?7|24/?7)\s*[\)\]]',
+    re.I)
+TRAILING_QUALITY = re.compile(r'(?:超高清|高清|蓝光|HD|FHD)$', re.I)
+CHANNEL_SET = re.compile(r'(?<=[\u4e00-\u9fa5])\d{1,2}套(?=[\u4e00-\u9fa5])')
+NET_MARK = re.compile(r'[「【\[](?:移动|电信|联通|广电|IPTV)[」】\]]', re.I)
+# 中文台名后缀统一：新闻台 / 综合台 → 新闻 / 综合（翡翠台、明珠台这类专名不动）
+TAI_SUFFIX = re.compile(r'(新闻|综合|财经|影视|文艺|体育|科教|都市|生活|公共|法治|法制|电视剧)台$')
+# 央视各套的规范短名，去掉“综合/财经/…”描述，和 CCTVn 对齐
+CCTV_ALIAS = re.compile(
+    r'^(CCTV\d{1,2}\+?)(中文国际|体育赛事|国防军事|农业农村|社会与法|奥林匹克|电视剧|'
+    r'综合|财经|综艺|体育|电影|纪录|少儿|音乐|新闻|科教|戏曲)$')
+# 央视风云系付费频道：CCTV世界地理 / CCTV风云剧场 这类前缀两种写法并存，统一去掉 CCTV
+CCTV_NAMED = re.compile(r'^CCTV(?=\D)(?=[\u4e00-\u9fa5])')
+# 常见异体字 / 旧写法
+NAME_FIXES = (('叁', '三'), ('頻道', '频道'), ('臺', '台'))
+
+
+def clean_name(raw: str) -> str:
+    """台名清洗：去推广、去清晰度标记、去冗余后缀，统一写法。清洗后为空视为无效。"""
+    name = unicodedata.normalize('NFKC', raw or '').strip()
+    name = re.sub(r'\s+', ' ', name)
+    if not name:
+        return ''
+    for old, new in NAME_FIXES:
+        name = name.replace(old, new)
+    if name.startswith('内蒙') and not name.startswith('内蒙古'):
+        name = '内蒙古' + name[2:]
+    if JUNK_EMOJI.search(name):
+        return ''
+    lowered = name.lower()
+    for word in JUNK_NAME_WORDS:
+        if word in lowered:
+            return ''
+    for _ in range(2):
+        name = QUALITY_TAG.sub('', name).strip()
+    name = NET_MARK.sub('', name)
+    name = CHANNEL_SET.sub('', name)
+    name = TAI_SUFFIX.sub(r'\1', name)
+    name = CCTV_ALIAS.sub(r'\1', name)
+    name = CCTV_NAMED.sub('', name)
+    name = re.sub(r'(?<=[\u4e00-\u9fa5])\s+(?=\d)', '', name)
+    name = re.sub(r'[|｜/／]', '·', name)
+    name = re.sub(r'\s*·\s*', '·', name)
+    name = re.sub(r'^[·\-_,，、]+|[·\-_,，、]+$', '', name).strip()
+    if len(name) > 3:
+        name = TRAILING_QUALITY.sub('', name).strip()
+    if len(name) > 3 and name.endswith('频道'):
+        name = name[:-2].strip()
+    # 纯中文前缀 + 1~2 位数字：补零，保证播放器里 01 02 … 10 顺序正常
+    match = re.fullmatch(r'([\u4e00-\u9fa5·]+?)(\d{1,2})', name)
+    if match and not match.group(1).endswith(('CCTV', 'CGTN')):
+        name = '%s%02d' % (match.group(1), int(match.group(2)))
+    return name
+
+
+def split_region(name: str):
+    """拆成 (地域, 台名)；拆不出来返回 ('', 原名)。"""
+    for region in REGIONS:
+        if name.startswith(region) and len(name) > len(region):
+            rest = name[len(region):].lstrip('·-| ')
+            # 广东台经典剧 → 广东·经典剧：台名前的“台/频道”是冗余
+            rest = re.sub(r'^(?:台|频道|电视台)', '', rest)
+            if not rest or rest == '卫视':
+                continue
+            return region, rest
+    return '', name
+
+
+def natural_key(text: str):
+    """数字按数值排序：CCTV2 排在 CCTV10 前面。"""
+    parts = re.split(r'(\d+)', text)
+    return [(1, int(p)) if p.isdigit() else (0, p.casefold()) for p in parts if p]
+
+
 # ---------------- 组装 ----------------
-def collect(sources: list[dict], verbose: bool = True):
+def collect(sources: list[dict], aliases: dict | None = None, verbose: bool = True):
     """抓取并清洗所有源，返回 (频道条目列表, 每个源的统计)。"""
     channels = {}      # key -> {'name', 'group', 'routes': [(meta, extra, url)]}
     url_owner = {}     # url -> name_key，防同一路流被标成两个频道
+    aliases = aliases or {}
     stats = []
 
     for source in sources:
         label = source.get('name') or source.get('url') or source.get('path') or 'unnamed'
         stat = {'source': label, 'total': 0, 'added': 0, 'dup': 0,
-                'promo': 0, 'bad_url': 0, 'empty_name': 0, 'error': ''}
+                'promo': 0, 'bad_url': 0, 'empty_name': 0, 'junk': 0, 'error': ''}
         try:
             text = read_source(source)
         except Exception as error:  # noqa: BLE001
@@ -259,7 +409,13 @@ def collect(sources: list[dict], verbose: bool = True):
                 stat['empty_name'] += 1
                 continue
 
-            ident = name_key(name)
+            cleaned = clean_name(name)
+            if not cleaned:
+                stat['junk'] += 1
+                continue
+            cleaned = aliases.get(name_key(cleaned), cleaned)
+
+            ident = name_key(cleaned)
             owner = url_owner.get(url)
             if owner is None:
                 url_owner[url] = ident
@@ -267,15 +423,20 @@ def collect(sources: list[dict], verbose: bool = True):
                 stat['dup'] += 1      # 同一路流挂在别的频道名下
                 continue
 
-            item = channels.setdefault(ident, {'name': name.strip(),
-                                               'group': group_of(meta),
+            region, rest = split_region(cleaned)
+            item = channels.setdefault(ident, {'name': cleaned,
+                                               'region': region,
+                                               'rest': rest,
+                                               'group': group_of(meta, cleaned),
                                                'routes': [], 'seen': set()})
             if url in item['seen']:
                 stat['dup'] += 1
                 continue
             item['seen'].add(url)
-            # meta 里的 group-title 统一由输出阶段重写，这里先摘掉
-            meta = re.sub(r'\s*group-title="[^"]*"', '', meta)
+            # meta 只保留属性段：原来的「,台名」尾巴必须切掉，否则会被播放器当成名字
+            attrs = NAME_RE.match(meta)
+            meta = attrs.group('head') if attrs else meta
+            meta = re.sub(r'\s*group-title="[^"]*"', '', meta).rstrip()
             item['routes'].append((meta, extra, url))
             stat['added'] += 1
         stats.append(stat)
@@ -284,25 +445,33 @@ def collect(sources: list[dict], verbose: bool = True):
 
 
 def render(channels: dict, max_routes: int = 0):
-    """按分类排序，同一频道的多条源拆成「线路N」。"""
-    def rank(item):
+    """按分类、地域排序，同一频道的多条源拆成「线路N」。"""
+    def sort_key(item):
         group = item['group']
-        return GROUP_ORDER.index(group) if group in GROUP_ORDER else len(GROUP_ORDER)
+        rank = GROUP_ORDER.index(group) if group in GROUP_ORDER else len(GROUP_ORDER)
+        if group == '央视':
+            return (rank, (-1, -1), '', natural_key(item['name']))
+        place = REGION_RANK.get(item['region'], (len(PROVINCES), 9))
+        return (rank, place, item['region'], natural_key(item['rest'] or item['name']))
 
-    ordered = sorted(channels.items(), key=lambda kv: (rank(kv[1]),))
+    ordered = sorted(channels.values(), key=sort_key)
 
     lines = ['#EXTM3U']
     counts = {}
     multi = 0
-    for _ident, item in ordered:
+    for item in ordered:
         routes = item['routes']
         if max_routes > 0:
             routes = routes[:max_routes]
         if len(routes) > 1:
             multi += 1
+        display = '%s·%s' % (item['region'], item['rest']) if item['region'] else item['name']
         for index, (meta, extra, url) in enumerate(routes, 1):
-            display = item['name'] if index == 1 else '%s 线路%d' % (item['name'], index)
-            lines.append('%s group-title="%s",%s' % (meta, item['group'], display))
+            title = display if index == 1 else '%s 线路%d' % (display, index)
+            # tvg-name 跟着显示名走，保证播放器里和 EPG 对齐
+            meta = re.sub(r'tvg-name="[^"]*"', 'tvg-name="%s"' % title, meta, count=1) \
+                if 'tvg-name=' in meta else meta
+            lines.append('%s group-title="%s",%s' % (meta, item['group'], title))
             lines.extend(extra)
             lines.append(url)
             counts[item['group']] = counts.get(item['group'], 0) + 1
@@ -310,6 +479,22 @@ def render(channels: dict, max_routes: int = 0):
 
 
 # ---------------- 入口 ----------------
+def load_aliases(path) -> dict:
+    """可选的台名别名表：{"常见写法": "统一后的台名"}，用于把散落的异名并到同一频道。"""
+    if not path:
+        return {}
+    target = Path(path)
+    if not target.exists():
+        return {}
+    try:
+        data = json.loads(target.read_text(encoding='utf-8-sig'))
+    except Exception as error:  # noqa: BLE001
+        print('[alive] 别名表读取失败 %s：%s' % (path, error), file=sys.stderr)
+        return {}
+    table = data.get('aliases', {}) if isinstance(data, dict) else {}
+    return {name_key(k): str(v).strip() for k, v in table.items() if v}
+
+
 def load_config(path: str):
     data = json.loads(Path(path).read_text(encoding='utf-8-sig'))
     sources = [s for s in data.get('sources', []) if s.get('enabled', True)]
@@ -389,8 +574,9 @@ def main(argv=None) -> int:
     max_routes = args.max_routes if args.max_routes is not None else int(
         config.get('max_routes_per_channel') or 0)
     state_path = Path(config.get('state') or DEFAULT_STATE)
+    aliases = load_aliases(config.get('aliases') or DEFAULT_ALIASES)
 
-    channels, stats = collect(sources)
+    channels, stats = collect(sources, aliases)
     if not channels:
         print('[alive] 所有源都没取到内容，保留原文件 %s' % output, file=sys.stderr)
         return 1
@@ -432,9 +618,9 @@ def main(argv=None) -> int:
     for stat in stats:
         if stat['error']:
             continue
-        print('[alive] %-28s 读到 %-5d 收录 %-5d 重复 %-4d 推广 %-4d 无效 %-3d 空名 %d'
+        print('[alive] %-28s 读到 %-5d 收录 %-5d 重复 %-4d 推广 %-4d 无效 %-3d 空名 %-3d 垃圾名 %d'
               % (stat['source'][:28], stat['total'], stat['added'], stat['dup'],
-                 stat['promo'], stat['bad_url'], stat['empty_name']))
+                 stat['promo'], stat['bad_url'], stat['empty_name'], stat['junk']))
     summary = ', '.join('%s %d' % (g, counts[g]) for g in GROUP_ORDER if g in counts)
     if summary:
         print('[alive] 分类：%s' % summary)

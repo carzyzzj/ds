@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""从外部订阅链接提取直播源，单独生成 playlists/alive.m3u。
+"""从外部订阅提取直播源，生成 playlists/alive.m3u。
 
-与 daily.yml 里内嵌的合并脚本完全独立：
-* 不读 config/sources.json，不改动 all.m3u 及各分类文件；
-* 不做连通性探测（订阅方已筛过一轮，本地只做结构清洗与去重）；
-* 抓取失败或结果异常时保留上一次的 alive.m3u，退出码 1，
-  由工作流的 continue-on-error 兜住，不影响主流程。
+特点：
+* 源清单放在 config/alive-sources.json，想加源只要往 sources 数组里加一条，
+  不用改代码（url 和本地 path 都支持，enabled 为 false 可临时停用）；
+* 同一频道有多条源时拆成独立条目：首条用原名，其余加「线路2 / 线路3 …」后缀，
+  播放器里能逐条切换。
+* 不做连通性探测，只做结构清洗、推广过滤与去重；
+* 单个源失败只跳过该源，全部失败或结果过少才保留上一次的 alive.m3u，退出码 1。
 
 用法：
-    python scripts/fetch_alive.py
-    python scripts/fetch_alive.py --url <订阅地址> --output playlists/alive.m3u
-    python scripts/fetch_alive.py --min-lines 500
+    python scripts/fetch_alive.py                    # 读 config/alive-sources.json
+    python scripts/fetch_alive.py --url <订阅地址>    # 临时单源，不读配置
+    python scripts/fetch_alive.py --only 精选 --only 备用
+    python scripts/fetch_alive.py --min-lines 500 --max-routes 4
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 import time
@@ -24,8 +28,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-DEFAULT_URL = 'https://iptv.592020.dpdns.org/q?c=RAtCsCfkXR&i=0&r=0'
+DEFAULT_CONFIG = 'config/alive-sources.json'
 DEFAULT_OUTPUT = 'playlists/alive.m3u'
+DEFAULT_MIN_LINES = 200
 USER_AGENT = 'my-tv-sources/4.0 (+alive-fetch)'
 TIMEOUT = 30
 RETRY = 2
@@ -45,6 +50,7 @@ NAME_RE = re.compile(r'^(?P<head>[^,]*),(?P<name>.*)$')
 # 输出顺序：央视 → 卫视 → 地方台 → 港澳台 → 国际 → 其他
 GROUP_ORDER = ('央视', '卫视', '地方台', '港澳台频道', '国际频道', '其他')
 URL_SCHEMES = ('http://', 'https://', 'rtmp://', 'rtsp://', 'rtp://', 'udp://', 'rtp2://')
+EXTRA_PREFIX = ('#EXTVLCOPT', '#EXTHTTP', '#KODIPROP', '#EXTVLC')
 
 
 def is_promo_url(url: str, depth: int = 0) -> bool:
@@ -84,58 +90,7 @@ def is_promo_url(url: str, depth: int = 0) -> bool:
     return False
 
 
-def fetch(url: str) -> str:
-    last_error = None
-    for attempt in range(RETRY + 1):
-        try:
-            request = urllib.request.Request(
-                url,
-                headers={'User-Agent': USER_AGENT, 'Accept': '*/*'},
-            )
-            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-                raw = response.read(MAX_BYTES + 1)
-            if len(raw) > MAX_BYTES:
-                raise ValueError('响应超过 %d 字节上限' % MAX_BYTES)
-            return raw.decode('utf-8-sig', errors='replace')
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
-            last_error = error
-            if attempt < RETRY:
-                time.sleep(2 * (attempt + 1))
-    raise RuntimeError('抓取失败: %s' % last_error)
-
-
-def parse(text: str):
-    """产出 (meta 行, 名称, 附加指令行, url)。"""
-    meta = ''
-    name = ''
-    extra = []
-    for raw in text.splitlines():
-        line = raw.strip()
-        if not line:
-            continue
-        if line.startswith('#EXTINF'):
-            meta = line
-            match = NAME_RE.match(line)
-            name = (match.group('name') if match else '').strip()
-            extra = []
-            continue
-        if line.startswith('#'):
-            if name and line.startswith(('#EXTVLCOPT', '#EXTHTTP', '#KODIPROP', '#EXTVLC')):
-                extra.append(line)
-            continue
-        if not meta:
-            continue
-        yield meta, name, extra, line
-        meta, name, extra = '', '', []
-
-
-def group_of(meta: str) -> str:
-    match = GROUP_RE.search(meta)
-    group = (match.group(1) if match else '').strip()
-    return group or '其他'
-
-
-# 台标 / EPG 统一走可用的 GitHub 代理（ghfast.top 等经常失效）
+# ---------------- 台标 / EPG 代理归一 ----------------
 ASSET_PROXY = 'https://gh-proxy.org/'
 ASSET_ATTR = re.compile(r'(tvg-logo|tvg-url|x-tvg-url|url-tvg)="([^"]*)"', re.I)
 ASSET_PROXIES = ('gh-proxy.org', 'ghfast.top', 'ghproxy.net', 'gh-proxy.com',
@@ -173,98 +128,251 @@ def fix_assets(meta: str) -> str:
     return ASSET_ATTR.sub(lambda m: m.group(1) + '="' + fix_asset(m.group(2)) + '"', meta)
 
 
-def build(text: str):
-    """返回 (输出文本, 统计)。"""
-    entries = []
-    seen = set()
-    stats = {'total': 0, 'promo': 0, 'bad_url': 0, 'dup': 0, 'empty_name': 0}
+# ---------------- 抓取 ----------------
+def fetch(url: str) -> str:
+    last_error = None
+    for attempt in range(RETRY + 1):
+        try:
+            request = urllib.request.Request(
+                url,
+                headers={'User-Agent': USER_AGENT, 'Accept': '*/*'},
+            )
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+                raw = response.read(MAX_BYTES + 1)
+            if len(raw) > MAX_BYTES:
+                raise ValueError('响应超过 %d 字节上限' % MAX_BYTES)
+            return raw.decode('utf-8-sig', errors='replace')
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
+            last_error = error
+            if attempt < RETRY:
+                time.sleep(2 * (attempt + 1))
+    raise RuntimeError('抓取失败: %s' % last_error)
 
-    for meta, name, extra, url in parse(text):
-        stats['total'] += 1
-        meta = fix_assets(meta)
-        if not url.lower().startswith(URL_SCHEMES):
-            stats['bad_url'] += 1
-            continue
-        if is_promo_url(url):
-            stats['promo'] += 1
-            continue
-        if not name:
-            stats['empty_name'] += 1
-            continue
-        fingerprint = (name, url)
-        if fingerprint in seen:
-            stats['dup'] += 1
-            continue
-        seen.add(fingerprint)
-        entries.append((group_of(meta), meta, name, extra, url))
 
-    # URL 完全重复的只保留第一条
-    unique = []
-    used_urls = set()
-    for item in entries:
-        if item[4] in used_urls:
-            stats['dup'] += 1
+def read_source(source: dict) -> str:
+    """按 url 或 path 取回源文本。"""
+    if source.get('url'):
+        return fetch(source['url'])
+    path = source.get('path')
+    if not path:
+        raise RuntimeError('源缺少 url 或 path')
+    return Path(path).read_text(encoding='utf-8-sig', errors='replace')
+
+
+# ---------------- 解析 ----------------
+def parse_m3u(text: str):
+    """产出 (meta 行, 名称, 附加指令行, url)。"""
+    meta = ''
+    name = ''
+    extra = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
             continue
-        used_urls.add(item[4])
-        unique.append(item)
+        if line.startswith('#EXTINF'):
+            meta = line
+            match = NAME_RE.match(line)
+            name = (match.group('name') if match else '').strip()
+            extra = []
+            continue
+        if line.startswith('#'):
+            if name and line.startswith(EXTRA_PREFIX):
+                extra.append(line)
+            continue
+        if not meta:
+            continue
+        yield meta, name, extra, line
+        meta, name, extra = '', '', []
 
-    def sort_key(item):
-        group = item[0]
-        rank = GROUP_ORDER.index(group) if group in GROUP_ORDER else len(GROUP_ORDER)
-        return rank, group if rank == len(GROUP_ORDER) else ''
 
-    ordered = sorted(unique, key=sort_key)  # sorted 稳定，组内保持原顺序
+def parse_txt(text: str):
+    """解析 #genre# 分段、以 # 分隔多地址的 txt 源。"""
+    group = ''
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith('#'):
+            continue
+        if ',' not in line:
+            continue
+        name, urls = line.split(',', 1)
+        name = name.strip()
+        if urls.strip().lower() == '#genre#':
+            group = name
+            continue
+        for url in urls.split('#'):
+            url = url.split('$', 1)[0].strip()
+            if url:
+                yield '#EXTINF:-1 group-title="%s"' % group if group else '#EXTINF:-1', name, [], url
+
+
+def parse(text: str):
+    head = text.lstrip('\ufeff')[:4096]
+    return parse_m3u(text) if '#EXTM3U' in head else parse_txt(text)
+
+
+def group_of(meta: str) -> str:
+    match = GROUP_RE.search(meta)
+    group = (match.group(1) if match else '').strip()
+    return group or '其他'
+
+
+def name_key(name: str) -> str:
+    """同一频道的归并键：忽略空白与大小写，其余保持原样。"""
+    return re.sub(r'\s+', '', name).casefold()
+
+
+# ---------------- 组装 ----------------
+def collect(sources: list[dict], verbose: bool = True):
+    """抓取并清洗所有源，返回 (频道条目列表, 每个源的统计)。"""
+    channels = {}      # key -> {'name', 'group', 'routes': [(meta, extra, url)]}
+    url_owner = {}     # url -> name_key，防同一路流被标成两个频道
+    stats = []
+
+    for source in sources:
+        label = source.get('name') or source.get('url') or source.get('path') or 'unnamed'
+        stat = {'source': label, 'total': 0, 'added': 0, 'dup': 0,
+                'promo': 0, 'bad_url': 0, 'empty_name': 0, 'error': ''}
+        try:
+            text = read_source(source)
+        except Exception as error:  # noqa: BLE001
+            stat['error'] = str(error)
+            stats.append(stat)
+            if verbose:
+                print('[alive] 跳过 %s：%s' % (label, error), file=sys.stderr)
+            continue
+
+        for meta, name, extra, url in parse(text):
+            stat['total'] += 1
+            meta = fix_assets(meta)
+            if not url.lower().startswith(URL_SCHEMES):
+                stat['bad_url'] += 1
+                continue
+            if is_promo_url(url):
+                stat['promo'] += 1
+                continue
+            if not name:
+                stat['empty_name'] += 1
+                continue
+
+            ident = name_key(name)
+            owner = url_owner.get(url)
+            if owner is None:
+                url_owner[url] = ident
+            elif owner != ident:
+                stat['dup'] += 1      # 同一路流挂在别的频道名下
+                continue
+
+            item = channels.setdefault(ident, {'name': name.strip(),
+                                               'group': group_of(meta),
+                                               'routes': [], 'seen': set()})
+            if url in item['seen']:
+                stat['dup'] += 1
+                continue
+            item['seen'].add(url)
+            # meta 里的 group-title 统一由输出阶段重写，这里先摘掉
+            meta = re.sub(r'\s*group-title="[^"]*"', '', meta)
+            item['routes'].append((meta, extra, url))
+            stat['added'] += 1
+        stats.append(stat)
+
+    return channels, stats
+
+
+def render(channels: dict, max_routes: int = 0):
+    """按分类排序，同一频道的多条源拆成「线路N」。"""
+    def rank(item):
+        group = item['group']
+        return GROUP_ORDER.index(group) if group in GROUP_ORDER else len(GROUP_ORDER)
+
+    ordered = sorted(channels.items(), key=lambda kv: (rank(kv[1]),))
 
     lines = ['#EXTM3U']
-    for group, meta, _name, extra, url in ordered:
-        if not GROUP_RE.search(meta):
-            meta = '%s group-title="%s"' % (meta, group)
-        lines.append(meta)
-        lines.extend(extra)
-        lines.append(url)
+    counts = {}
+    multi = 0
+    for _ident, item in ordered:
+        routes = item['routes']
+        if max_routes > 0:
+            routes = routes[:max_routes]
+        if len(routes) > 1:
+            multi += 1
+        for index, (meta, extra, url) in enumerate(routes, 1):
+            display = item['name'] if index == 1 else '%s 线路%d' % (item['name'], index)
+            lines.append('%s group-title="%s",%s' % (meta, item['group'], display))
+            lines.extend(extra)
+            lines.append(url)
+            counts[item['group']] = counts.get(item['group'], 0) + 1
+    return '\n'.join(lines) + '\n', counts, multi
 
-    stats['kept'] = len(ordered)
-    stats['groups'] = {}
-    for group, *_ in ordered:
-        stats['groups'][group] = stats['groups'].get(group, 0) + 1
-    return '\n'.join(lines) + '\n', stats
+
+# ---------------- 入口 ----------------
+def load_config(path: str):
+    data = json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    sources = [s for s in data.get('sources', []) if s.get('enabled', True)]
+    return data, sources
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description='从订阅链接提取直播源，生成 playlists/alive.m3u')
-    parser.add_argument('--url', default=DEFAULT_URL, help='订阅地址')
-    parser.add_argument('--output', default=DEFAULT_OUTPUT, help='输出文件')
-    parser.add_argument('--min-lines', type=int, default=200,
-                        help='低于该条数视为异常，保留旧文件（默认 200）')
+    parser = argparse.ArgumentParser(description='从订阅提取直播源，生成 playlists/alive.m3u')
+    parser.add_argument('--config', default=DEFAULT_CONFIG, help='源清单（默认 %s）' % DEFAULT_CONFIG)
+    parser.add_argument('--url', help='临时单源地址，给了就不读配置文件')
+    parser.add_argument('--output', help='输出文件，默认取配置里的 output')
+    parser.add_argument('--min-lines', type=int, help='低于该条数视为异常，保留旧文件')
+    parser.add_argument('--max-routes', type=int, help='每个频道最多保留几条线路，0 = 不限')
+    parser.add_argument('--only', action='append', default=[],
+                        help='只跑名字包含该关键字的源，可重复')
     args = parser.parse_args(argv)
 
-    output = Path(args.output)
-    output.parent.mkdir(parents=True, exist_ok=True)
+    if args.url:
+        config = {}
+        sources = [{'name': '临时源', 'url': args.url}]
+        if args.min_lines is not None:
+            config['min_lines'] = args.min_lines
+    else:
+        try:
+            config, sources = load_config(args.config)
+        except Exception as error:  # noqa: BLE001
+            print('[alive] 读配置失败 %s：%s' % (args.config, error), file=sys.stderr)
+            return 1
 
-    try:
-        text = fetch(args.url)
-    except RuntimeError as error:
-        print('[alive] %s，保留原文件 %s' % (error, output), file=sys.stderr)
+    if args.only:
+        sources = [s for s in sources
+                   if any(tag in (s.get('name') or '') for tag in args.only)]
+    if not sources:
+        print('[alive] 没有启用的源，保持原文件不动', file=sys.stderr)
         return 1
 
-    if '#EXTM3U' not in text[:4096]:
-        print('[alive] 响应不是 M3U（缺少 #EXTM3U 头），保留原文件', file=sys.stderr)
+    output = Path(args.output or config.get('output') or DEFAULT_OUTPUT)
+    min_lines = args.min_lines if args.min_lines is not None else int(
+        config.get('min_lines') or DEFAULT_MIN_LINES)
+    max_routes = args.max_routes if args.max_routes is not None else int(
+        config.get('max_routes_per_channel') or 0)
+
+    channels, stats = collect(sources)
+    if not channels:
+        print('[alive] 所有源都没取到内容，保留原文件 %s' % output, file=sys.stderr)
         return 1
 
-    content, stats = build(text)
-    if stats['kept'] < args.min_lines:
+    content, counts, multi = render(channels, max_routes)
+    total_routes = sum(counts.values())
+    if total_routes < min_lines:
         print('[alive] 仅解析到 %d 条，低于阈值 %d，保留原文件'
-              % (stats['kept'], args.min_lines), file=sys.stderr)
+              % (total_routes, min_lines), file=sys.stderr)
         return 1
 
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(content, encoding='utf-8', newline='\n')
 
-    summary = ', '.join('%s %d' % (group, count) for group, count in stats['groups'].items())
-    print('[alive] 源 %d 条 → 保留 %d 条（去重 %d，推广 %d，非法 %d，空名 %d）'
-          % (stats['total'], stats['kept'], stats['dup'], stats['promo'],
-             stats['bad_url'], stats['empty_name']))
-    print('[alive] 分类：%s' % summary)
-    print('[alive] 已写入 %s（%d 字节，未做连通性探测）' % (output, output.stat().st_size))
+    for stat in stats:
+        if stat['error']:
+            continue
+        print('[alive] %-28s 读到 %-5d 收录 %-5d 重复 %-4d 推广 %-4d 无效 %-3d 空名 %d'
+              % (stat['source'][:28], stat['total'], stat['added'], stat['dup'],
+                 stat['promo'], stat['bad_url'], stat['empty_name']))
+    summary = ', '.join('%s %d' % (g, counts[g]) for g in GROUP_ORDER if g in counts)
+    if summary:
+        print('[alive] 分类：%s' % summary)
+    print('[alive] 频道 %d 个（其中 %d 个有多条线路），线路 %d 条 → %s（%d 字节，未做连通性探测）'
+          % (len(channels), multi, total_routes, output, output.stat().st_size))
     return 0
 
 

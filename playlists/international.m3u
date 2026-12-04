@@ -89,7 +89,7 @@ http://88.212.7.11/live/test_erox_hd_hevc/playlist.m3u8
 http://88.212.7.11/live/test_eroxxx_hd_hevc/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",EWTN Africa Asia
 https://cdn3.wowza.com/1/ZVBYYXFLLzE0c3NC/Qk1FMURC/hls/live/playlist.m3u8
-#EXTINF:-1 group-title="国际频道",EWTN Asia-Pacific (720p) [Not 24/7]
+#EXTINF:-1 group-title="国际频道",EWTN Asia-Pacific
 https://cdn3.wowza.com/1/QmVNUVhTNTZSS3Uz/YWQ0aHpi/hls/live/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",Extasy
 http://88.212.7.11/live/test_extasy_hd_hevc/playlist.m3u8
@@ -99,7 +99,7 @@ http://iptv.4666888.xyz/iptv2A.php?id=1
 http://liveko24-manminglobal3.ktcdn.co.kr/liveko24/gcnko_1300k.stream/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",GoodTV
 http://mobliestream.c3tv.com:1935/live/goodtv.sdp/playlist.m3u8
-#EXTINF:-1 group-title="国际频道",Gugbang TV (1080p) [Not 24/7]
+#EXTINF:-1 group-title="国际频道",Gugbang TV
 http://mediaworks.dema.mil.kr:1935/live_edge/cudo.sdp/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",HBTV
 http://hoabinhtvlive.746b3ddb.cdnviet.com/hoabinhtv/chunklist.m3u8
@@ -107,9 +107,9 @@ http://hoabinhtvlive.746b3ddb.cdnviet.com/hoabinhtv/chunklist.m3u8
 https://s28.qtcdn.co.kr/media/liveM3U8/idx/518045142/enc/1860408350/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",JTV
 http://61.85.197.53:1935/jtv_live/myStream/chunklist_w1542137203.m3u8
-#EXTINF:-1 group-title="国际频道",KBS 1TV [Not 24/7]
+#EXTINF:-1 group-title="国际频道",KBS 1TV
 http://mytv.dothome.co.kr/ch/public/1.php
-#EXTINF:-1 group-title="国际频道",KBS 2TV [Not 24/7]
+#EXTINF:-1 group-title="国际频道",KBS 2TV
 http://mytv.dothome.co.kr/ch/public/3.php
 #EXTINF:-1 group-title="国际频道",KBS Drama
 http://mytv.dothome.co.kr/ch/catv/2.php
@@ -127,21 +127,21 @@ http://119.77.96.184:1935/chn05/chn05/chunklist_w644291506.m3u8
 http://119.77.96.184:1935/chn05/chn05/chunklist.m3u
 #EXTINF:-1 group-title="国际频道",KCTV
 http://119.77.96.184:1935/chn05/chn05/chunklist.m3u8
-#EXTINF:-1 group-title="国际频道",KCTV 광주 CH05 (720p) [Not 24/7]
+#EXTINF:-1 group-title="国际频道",KCTV 광주 CH05
 http://119.77.96.184:1935/chn05/chn05/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",Leo
 http://88.212.7.11/live/test_leo_hd_hevc/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",Lotte OneTV
 https://onetvhlslive.lotteimall.com/lotteonetvlive/lotteonetvlive.mp4.m3u8
-#EXTINF:-1 group-title="国际频道",MBC Andong (안동 MBC) (360p) [Not 24/7]
+#EXTINF:-1 group-title="国际频道",MBC Andong (안동 MBC)
 http://andong.webcasting.co.kr/live/mbc/playlist.m3u8
-#EXTINF:-1 group-title="国际频道",MBC Chuncheon (춘천 MBC) (480p) [Not 24/7]
+#EXTINF:-1 group-title="国际频道",MBC Chuncheon (춘천 MBC)
 https://stream.chmbc.co.kr/TV/myStream/playlist.m3u8
-#EXTINF:-1 group-title="国际频道",MBC Jeju (제주 MBC) (352p) [Not 24/7]
+#EXTINF:-1 group-title="国际频道",MBC Jeju (제주 MBC)
 https://wowza.jejumbc.com/live/tv_jejumbc/playlist.m3u8
-#EXTINF:-1 group-title="国际频道",MBC Mokpo (목포 MBC) (720p) [Not 24/7]
+#EXTINF:-1 group-title="国际频道",MBC Mokpo (목포 MBC)
 http://vod.mpmbc.co.kr:1935/live/encoder-tv/playlist.m3u8
-#EXTINF:-1 group-title="国际频道",MBC Yeosu (여수 MBC) (1080p) [Not 24/7]
+#EXTINF:-1 group-title="国际频道",MBC Yeosu (여수 MBC)
 https://5c3639aa99149.streamlock.net/live_TV/tv/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",MBN
 http://mytv.dothome.co.kr/ch/catv/54.php
@@ -169,9 +169,9 @@ http://88.212.7.11/live/test_realitykings_sd_hevc/playlist.m3u8
 http://5ddfc48289114.streamlock.net/CHsoom/LIVE/playist.m3u8
 #EXTINF:-1 group-title="国际频道",ROCK_Action
 http://iptv.4666888.xyz/iptv2A.php?id=50
-#EXTINF:-1 group-title="国际频道",SBS CJB (540p) [Not 24/7]
+#EXTINF:-1 group-title="国际频道",SBS CJB
 http://1.222.207.80:1935/live/cjbtv/playlist.m3u8
-#EXTINF:-1 group-title="国际频道",SBS JTV (406p) [Not 24/7]
+#EXTINF:-1 group-title="国际频道",SBS JTV
 http://61.85.197.53:1935/jtv_live/myStream/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",Shopping NT
 https://live.shoppingntmall.com/live/10011.m3u8

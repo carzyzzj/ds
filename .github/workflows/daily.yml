@@ -39,6 +39,7 @@ jobs:
           import json
           import os
           import re
+          import sys
           import unicodedata
           import urllib.error
           import urllib.parse
@@ -46,6 +47,9 @@ jobs:
           from concurrent.futures import ThreadPoolExecutor, as_completed
           from datetime import datetime, timezone
           from pathlib import Path
+
+          sys.path.insert(0, 'scripts')
+          from tvnaming import format_display, normalize_name as tv_normalize  # noqa: E402
 
           # ===================== 可调参数 =====================
           MAX_LINES_PER_CHANNEL = 8         # 每个频道最多保留几条线路；0 = 不限，靠这个控体积
@@ -162,8 +166,10 @@ jobs:
               if match:
                   name = match.group(1).strip()
               name = re.sub(r'\s*(?:4K|8K|UHD|2160P)$', '', name, flags=re.I).strip() or name
-              return {'文化精品': '央视文化精品', '翡翠台': 'TVB翡翠台', '凤凰中文台': '凤凰中文',
+              name = {'文化精品': '央视文化精品', '翡翠台': 'TVB翡翠台', '凤凰中文台': '凤凰中文',
                       '凤凰资讯台': '凤凰资讯', '凤凰香港台': '凤凰香港'}.get(name, name)
+              # 共用规则：去 (720p) [Not 24/7] 等标记、去冗余“频道”、补零、异体字
+              return tv_normalize(name)
 
 
           def key(name):
@@ -389,7 +395,9 @@ jobs:
                           continue
                       emitted += 1
                       for meta, url in kept:
-                          records.extend([meta + ' group-title="' + label + '",' + item['name'], url])
+                          # 清单里的台名也过一遍通用清洗（内蒙→内蒙古、新闻台→新闻），再套地域前缀
+                          display = format_display(tv_normalize(item['name']))
+                          records.extend([meta + ' group-title="' + label + '",' + display, url])
                   rendered[slug] = '\n'.join(['#EXTM3U'] + records) + '\n'
                   combined.extend(records)
                   counts[slug] = {'channels': emitted, 'lines': len(records) // 2}

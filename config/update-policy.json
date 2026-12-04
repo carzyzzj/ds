@@ -11,7 +11,7 @@
     "international": "国际频道",
     "other": "其他"
   },
-  "deduplicate": "normalized channel name + exact URL",
+  "deduplicate": "normalized channel name + exact URL + single-owner URL",
   "promo_filter": "PROMO_BLOCK_DOMAINS + PATH_KEYWORDS + QUERY + fake-host + fragment recursion",
   "dead_link_check": "disabled (no connectivity probe; all parsed lines kept)",
   "probe": {
@@ -19,7 +19,7 @@
     "concurrency": 32,
     "timeout": 6,
     "keep_unverified": true,
-    "max_lines_per_channel": 0
+    "max_lines_per_channel": 8
   },
   "on_source_failure": "retain previous complete playlists"
 }

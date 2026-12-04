@@ -1,5 +1,5 @@
 {
-  "schema_version": 8,
+  "schema_version": 9,
   "sources": [
     {
       "name": "CCSH/IPTV",
@@ -32,7 +32,6 @@
         "https://raw.githubusercontent.com/bang359/dsj/main/dsjcs.txt",
         "https://raw.githubusercontent.com/bang359/dsj/main/dsjcs1.txt",
         "https://raw.githubusercontent.com/bang359/dsj/main/iphone.txt",
-        "https://raw.githubusercontent.com/bang359/dsj/main/ku9.txt",
         "https://raw.githubusercontent.com/bang359/dsj/main/yc.txt"
       ],
       "enabled": true,

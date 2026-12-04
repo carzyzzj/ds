@@ -54,7 +54,7 @@ jobs:
           PROBE_CONCURRENCY = 32            # 探测并发数
           PROBE_TIMEOUT = 6                 # 单条线路探测超时（秒）
           KEEP_UNVERIFIED = True            # 不确定状态（forbidden / 超时 / 4xx 非致命 / 跳转未终止）是否保留为兜底
-          MAX_LINES_PER_CHANNEL = 0          # 每个频道最多保留几条线路；0 = 不限
+          MAX_LINES_PER_CHANNEL = 8          # 每个频道最多保留几条线路；0 = 不限。不探测时靠这个控体积
           UPSTREAM_FETCH_CONCURRENCY = 4    # 上游源抓取并发数
           UPSTREAM_RETRY = 1                # 上游源抓取失败重试次数
           PROBE_USER_AGENT = 'my-tv-sources/4.0'
@@ -84,6 +84,10 @@ jobs:
               r'打赏|给点支持|制作不易|永久维护|觉得好用|频道测试|请支持|扫码|关注公众号|加群|'
               r'^\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日$|^\d{1,3}[KkPp]?$|^[A-Za-z]$|'
               r'^[a-z0-9.\-]+\.(?:com|net|org|cn|io|tv|xyz|top)$')
+          # 上游把剧集 / 节目名当成频道，且挂着几十条线路，逐条点名剔除
+          JUNK_EXACT = frozenset({
+              '人生是道选择题',
+          })
           # 移动/咪咕系特征：广东移动宽带上首包最快，海外机房探测会误判为超时，故单独加权
           MOBILE_HINT = re.compile(r'migu|mcdn|gslb|chinamobile|139\.com|tsfile|:9901|:9906', re.I)
 
@@ -136,8 +140,14 @@ jobs:
 
           def normalize(name):
               name = unicodedata.normalize('NFKC', name).strip()
+              # 上游 txt 的占位标记：东莞FM104音乐广播[0*0] / 厦门音乐广播0*0][0*0]
+              name = re.sub(r'\[?0\*0\]?', '', name).strip()
               # 去掉名字开头的 emoji / 装饰符号；保留「【（( 等中文标点，避免破坏「电视伴音」这类前缀
               name = re.sub(r'^[^\w\u4e00-\u9fff「【（(]+', '', name).strip()
+              # 分隔符归一：韩国|EBS1 / 韩国-EBS2 / 高尔夫·网球 → 同一频道
+              name = re.sub(r'[|｜]', '', name)
+              name = re.sub(r'(?<=[\u4e00-\u9fff])[·•](?=[\u4e00-\u9fff])', '', name)
+              name = re.sub(r'(?<=[\u4e00-\u9fff])-(?=[A-Za-z0-9\u4e00-\u9fff])', '', name)
               name = re.sub(r'\s*\((?:\d+[pi]|[248]K)\)\s*$', '', name, flags=re.I)
               name = re.sub(r'\s*(?:超高清|超清|高清|FHD|HD|标清|SD)$', '', name, flags=re.I).strip()
               match = re.fullmatch(r'CETV\s*-?\s*(\d+)\s*$', name, re.I)
@@ -384,6 +394,7 @@ jobs:
               preferred = {key(n): g['file'] for g in groups for n in g['channels']}
               canonical = {key(n): n for g in groups for n in g['channels']}
               channels = {}
+              url_owner = {}   # 同一路流被错标成两个频道：只认最先出现的那个，其余丢弃
               stats = []
               for label, text, include_all, mobile_only in resources:
                   stat = {'source': label, 'scope': 'all' if include_all else 'channel-list',
@@ -392,7 +403,7 @@ jobs:
                   for original, url, meta, group in parse(text):
                       meta = fix_assets(meta)   # 台标 / EPG 统一代理，避免失效域名写进列表
                       name = normalize(original)
-                      if (not name or JUNK_NAME.search(name)
+                      if (not name or JUNK_NAME.search(name) or name in JUNK_EXACT
                               or not re.fullmatch(r'(?:https?|rtsp|rtmp|udp|rtp)://[^\s]+', url, re.I)):
                           stat['invalid'] += 1
                           continue
@@ -406,6 +417,13 @@ jobs:
                       ident = key(name)
                       if not include_all and ident not in preferred:
                           stat['filtered'] += 1
+                          continue
+                      # 同一路流被错标成两个频道时只认先到的那个，避免点 CCTV8 播广西卫视
+                      owner = url_owner.get(url)
+                      if owner is None:
+                          url_owner[url] = ident
+                      elif owner != ident:
+                          stat['duplicates'] += 1
                           continue
                       item = channels.setdefault(ident, {'name': canonical.get(ident, name),
                                                          'hints': [], 'lines': [], 'seen': set()})
@@ -437,7 +455,10 @@ jobs:
               combined = []
               for slug, label in CATEGORIES:
                   records = []
+                  emitted = 0
                   for _, ident, item in sorted(output[slug], key=lambda x: (x[0], x[1])):
+                      if not item['lines']:      # 兜底：不给空频道占位
+                          continue
                       probe = item.get('probe', {})
 
                       def keep_status(st):
@@ -461,13 +482,17 @@ jobs:
                       if MAX_LINES_PER_CHANNEL > 0:
                           kept = kept[:MAX_LINES_PER_CHANNEL]
                       item['kept'] = kept
+                      if not kept:
+                          continue
+                      emitted += 1
                       for meta, url in kept:
                           records.extend([meta + ' group-title="' + label + '",' + item['name'], url])
                   rendered[slug] = '\n'.join(['#EXTM3U'] + records) + '\n'
                   combined.extend(records)
-                  counts[slug] = {'channels': len(output[slug]), 'lines': len(records) // 2}
+                  counts[slug] = {'channels': emitted, 'lines': len(records) // 2}
               rendered['all'] = '\n'.join(['#EXTM3U'] + combined) + '\n'
-              return rendered, {'sources': stats, 'total_channels': len(channels),
+              emitted_total = sum(v['channels'] for v in counts.values())
+              return rendered, {'sources': stats, 'total_channels': emitted_total,
                                  'new_channels': sum(k not in preferred for k in channels),
                                  'total_lines': len(combined) // 2, 'categories': counts,
                                  'probe': probe_summary}
@@ -509,33 +534,34 @@ jobs:
                   rendered, details = merge(resources, groups)
                   for slug, text in rendered.items():
                       temporary = Path('playlists/' + slug + '.m3u.tmp')
-                      temporary.write_text(text, encoding='utf-8')
+                      temporary.write_text(text, encoding='utf-8', newline='\n')
                   for slug in rendered:
                       os.replace('playlists/' + slug + '.m3u.tmp', 'playlists/' + slug + '.m3u')
                   for obsolete in ['satellite', 'kids', 'sports', 'movies']:
                       Path('playlists/' + obsolete + '.m3u').unlink(missing_ok=True)
                   Path('reports/source-state.json').write_text(
-                      json.dumps(hashes, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+                      json.dumps(hashes, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
                   Path('config/update-policy.json').write_text(json.dumps({
                       'all_channels_sources': ['bang359/dsj'],
                       'other_sources_scope': 'config/channel-order.json',
                       'preferred_order': 'config/channel-order.json',
                       'categories': dict(CATEGORIES),
-                      'deduplicate': 'normalized channel name + exact URL',
+                      'deduplicate': 'normalized channel name + exact URL + single-owner URL',
                       'promo_filter': 'PROMO_BLOCK_DOMAINS + PATH_KEYWORDS + QUERY + fake-host + fragment recursion',
                       'dead_link_check': 'disabled (no connectivity probe; all parsed lines kept)',
                       'probe': {'enabled': PROBE_ENABLED, 'concurrency': PROBE_CONCURRENCY,
                                 'timeout': PROBE_TIMEOUT, 'keep_unverified': KEEP_UNVERIFIED,
                                 'max_lines_per_channel': MAX_LINES_PER_CHANNEL},
                       'on_source_failure': 'retain previous complete playlists',
-                  }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+                  }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
                   report.update(status='published', **details)
                   # README 不再自动生成：内容已清空，避免每日任务写回
               except Exception as error:  # noqa: BLE001
                   report['reason'] = str(error)
               Path('reports/latest.json').write_text(
-                  json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-              Path('reports/outcome.txt').write_text('success' if report['status'] == 'published' else 'failure')
+                  json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+              Path('reports/outcome.txt').write_text(
+                  'success' if report['status'] == 'published' else 'failure', encoding='utf-8', newline='\n')
               print(json.dumps(report, ensure_ascii=False))
 
 

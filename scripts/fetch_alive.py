@@ -150,13 +150,16 @@ def fetch(url: str) -> str:
 
 
 def read_source(source: dict) -> str:
-    """按 url 或 path 取回源文本。"""
-    if source.get('url'):
-        return fetch(source['url'])
-    path = source.get('path')
-    if not path:
+    """取回源文本。url / path 两个字段都接受，填的是网址就走网络，避免填错字段。"""
+    target = (source.get('url') or source.get('path') or '').strip()
+    if not target:
         raise RuntimeError('源缺少 url 或 path')
-    return Path(path).read_text(encoding='utf-8-sig', errors='replace')
+    if target.lower().startswith(('http://', 'https://')):
+        return fetch(target)
+    path = Path(target)
+    if not path.exists():
+        raise RuntimeError('本地文件不存在：%s' % target)
+    return path.read_text(encoding='utf-8-sig', errors='replace')
 
 
 # ---------------- 解析 ----------------

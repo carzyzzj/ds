@@ -135,6 +135,44 @@ def group_of(meta: str) -> str:
     return group or '其他'
 
 
+# 台标 / EPG 统一走可用的 GitHub 代理（ghfast.top 等经常失效）
+ASSET_PROXY = 'https://gh-proxy.org/'
+ASSET_ATTR = re.compile(r'(tvg-logo|tvg-url|x-tvg-url|url-tvg)="([^"]*)"', re.I)
+ASSET_PROXIES = ('gh-proxy.org', 'ghfast.top', 'ghproxy.net', 'gh-proxy.com',
+                 'mirror.ghproxy.com', 'gh.llkk.cc', 'ghproxy.cc', 'ghps.cc',
+                 'ghproxy.homeboyc.cn', 'gh.api.99988866.xyz')
+ASSET_GITHUB = ('raw.githubusercontent.com', 'github.com', 'gist.githubusercontent.com',
+                'objects.githubusercontent.com', 'codeload.github.com')
+
+
+def asset_host(url: str) -> str:
+    if not url.lower().startswith('http'):
+        return ''
+    try:
+        netloc = url.split('://', 1)[1].split('/', 1)[0].split('?', 1)[0]
+    except IndexError:
+        return ''
+    return netloc.split('@')[-1].split(':')[0].lower()
+
+
+def fix_asset(url: str) -> str:
+    lowered = url.lower()
+    for old in ASSET_PROXIES:
+        prefix = 'https://' + old + '/'
+        if lowered.startswith(prefix):
+            inner = url[len(prefix):]
+            if asset_host(inner) in ASSET_GITHUB:
+                return ASSET_PROXY + inner
+            return url
+    if asset_host(url) in ASSET_GITHUB:
+        return ASSET_PROXY + url
+    return url
+
+
+def fix_assets(meta: str) -> str:
+    return ASSET_ATTR.sub(lambda m: m.group(1) + '="' + fix_asset(m.group(2)) + '"', meta)
+
+
 def build(text: str):
     """返回 (输出文本, 统计)。"""
     entries = []
@@ -143,6 +181,7 @@ def build(text: str):
 
     for meta, name, extra, url in parse(text):
         stats['total'] += 1
+        meta = fix_assets(meta)
         if not url.lower().startswith(URL_SCHEMES):
             stats['bad_url'] += 1
             continue

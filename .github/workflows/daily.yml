@@ -341,6 +341,45 @@ jobs:
               return summary
 
 
+          # 台标 / EPG 统一走可用的 GitHub 代理：ghfast.top 等经常失效，会导致图标全挂
+          ASSET_PROXY = 'https://gh-proxy.org/'
+          ASSET_ATTR = re.compile(r'(tvg-logo|tvg-url|x-tvg-url|url-tvg)="([^"]*)"', re.I)
+          ASSET_PROXIES = ('gh-proxy.org', 'ghfast.top', 'ghproxy.net', 'gh-proxy.com',
+                           'mirror.ghproxy.com', 'gh.llkk.cc', 'ghproxy.cc', 'ghps.cc',
+                           'ghproxy.homeboyc.cn', 'gh.api.99988866.xyz')
+          ASSET_GITHUB = ('raw.githubusercontent.com', 'github.com', 'gist.githubusercontent.com',
+                          'objects.githubusercontent.com', 'codeload.github.com')
+
+
+          def asset_host(url):
+              if not url.lower().startswith('http'):
+                  return ''
+              try:
+                  netloc = url.split('://', 1)[1].split('/', 1)[0].split('?', 1)[0]
+              except IndexError:
+                  return ''
+              return netloc.split('@')[-1].split(':')[0].lower()
+
+
+          def fix_asset(url):
+              lowered = url.lower()
+              for old in ASSET_PROXIES:
+                  prefix = 'https://' + old + '/'
+                  if lowered.startswith(prefix):
+                      inner = url[len(prefix):]
+                      # 只剥掉代理壳，内层必须是 GitHub 地址，否则保持原样
+                      if asset_host(inner) in ASSET_GITHUB:
+                          return ASSET_PROXY + inner
+                      return url
+              if asset_host(url) in ASSET_GITHUB:
+                  return ASSET_PROXY + url
+              return url
+
+
+          def fix_assets(meta):
+              return ASSET_ATTR.sub(lambda m: m.group(1) + '="' + fix_asset(m.group(2)) + '"', meta)
+
+
           def merge(resources, groups):
               preferred = {key(n): g['file'] for g in groups for n in g['channels']}
               canonical = {key(n): n for g in groups for n in g['channels']}
@@ -351,6 +390,7 @@ jobs:
                           'entries': 0, 'added': 0, 'duplicates': 0, 'invalid': 0,
                           'filtered': 0, 'promo_blocked': 0, 'mobile_blocked': 0}
                   for original, url, meta, group in parse(text):
+                      meta = fix_assets(meta)   # 台标 / EPG 统一代理，避免失效域名写进列表
                       name = normalize(original)
                       if (not name or JUNK_NAME.search(name)
                               or not re.fullmatch(r'(?:https?|rtsp|rtmp|udp|rtp)://[^\s]+', url, re.I)):

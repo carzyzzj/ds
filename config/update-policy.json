@@ -13,13 +13,8 @@
   },
   "deduplicate": "normalized channel name + exact URL + single-owner URL",
   "promo_filter": "PROMO_BLOCK_DOMAINS + PATH_KEYWORDS + QUERY + fake-host + fragment recursion",
-  "dead_link_check": "disabled (no connectivity probe; all parsed lines kept)",
-  "probe": {
-    "enabled": false,
-    "concurrency": 32,
-    "timeout": 6,
-    "keep_unverified": true,
-    "max_lines_per_channel": 8
-  },
+  "dead_link_check": "disabled (no connectivity probe; every parsed line kept)",
+  "max_lines_per_channel": 8,
+  "line_order": "mobile/migu first, otherwise upstream order",
   "on_source_failure": "retain previous complete playlists"
 }

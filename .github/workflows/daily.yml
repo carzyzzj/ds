@@ -39,8 +39,6 @@ jobs:
           import json
           import os
           import re
-          import socket
-          import time
           import unicodedata
           import urllib.error
           import urllib.parse
@@ -50,14 +48,10 @@ jobs:
           from pathlib import Path
 
           # ===================== 可调参数 =====================
-          PROBE_ENABLED = False             # 不做连通性检测，只整合并过滤推广/广告/恶意链接
-          PROBE_CONCURRENCY = 32            # 探测并发数
-          PROBE_TIMEOUT = 6                 # 单条线路探测超时（秒）
-          KEEP_UNVERIFIED = True            # 不确定状态（forbidden / 超时 / 4xx 非致命 / 跳转未终止）是否保留为兜底
-          MAX_LINES_PER_CHANNEL = 8          # 每个频道最多保留几条线路；0 = 不限。不探测时靠这个控体积
+          MAX_LINES_PER_CHANNEL = 8         # 每个频道最多保留几条线路；0 = 不限，靠这个控体积
           UPSTREAM_FETCH_CONCURRENCY = 4    # 上游源抓取并发数
           UPSTREAM_RETRY = 1                # 上游源抓取失败重试次数
-          PROBE_USER_AGENT = 'my-tv-sources/4.0'
+          FETCH_USER_AGENT = 'my-tv-sources/4.0'
           # ==================================================
 
           CATEGORIES = [('cctv', '央视'), ('local', '地方台'), ('hmt', '港澳台频道'),
@@ -264,7 +258,7 @@ jobs:
               for _ in range(UPSTREAM_RETRY + 1):
                   try:
                       if '://' in target:
-                          request = urllib.request.Request(target, headers={'User-Agent': PROBE_USER_AGENT})
+                          request = urllib.request.Request(target, headers={'User-Agent': FETCH_USER_AGENT})
                           with urllib.request.urlopen(request, timeout=30) as response:
                               data = response.read(12000001)
                       else:
@@ -278,77 +272,6 @@ jobs:
                   except Exception as e:  # noqa: BLE001
                       last_err = e
               raise last_err
-
-
-          def probe_url(url):
-              """探测单条线路。返回状态字典；非 http(s) 标记 unsupported。"""
-              result = {'url': url, 'status': 'unknown', 'http': 0, 'ttfb_ms': -1, 'final_url': ''}
-              if not re.match(r'^https?://', url, re.I):
-                  result['status'] = 'unsupported'
-                  return result
-              req = urllib.request.Request(url, headers={'User-Agent': PROBE_USER_AGENT, 'Accept': '*/*'})
-              start = time.monotonic()
-              try:
-                  with urllib.request.urlopen(req, timeout=PROBE_TIMEOUT) as resp:
-                      result['http'] = resp.status
-                      result['final_url'] = resp.geturl()
-                      result['ttfb_ms'] = round((time.monotonic() - start) * 1000)
-                      if 200 <= resp.status < 300:
-                          result['status'] = 'alive'
-                      elif resp.status in (401, 403):
-                          result['status'] = 'forbidden'
-                      elif resp.status in (404, 410):
-                          result['status'] = 'dead'
-                      elif 500 <= resp.status < 600:
-                          result['status'] = 'dead'
-                      else:
-                          result['status'] = 'unverified'
-                      resp.close()
-              except urllib.error.HTTPError as e:
-                  result['http'] = e.code
-                  result['ttfb_ms'] = round((time.monotonic() - start) * 1000)
-                  if e.code in (401, 403):
-                      result['status'] = 'forbidden'
-                  elif e.code in (404, 410):
-                      result['status'] = 'dead'
-                  elif 500 <= e.code < 600:
-                      result['status'] = 'dead'
-                  else:
-                      result['status'] = 'unverified'
-              except urllib.error.URLError as e:
-                  reason = e.reason
-                  if isinstance(reason, socket.gaierror):
-                      result['status'] = 'dead'                       # DNS 解析失败
-                  elif isinstance(reason, (ConnectionRefusedError, ConnectionResetError, BrokenPipeError)):
-                      result['status'] = 'dead'                       # 连接被拒 / 重置
-                  elif isinstance(reason, (socket.timeout, TimeoutError)):
-                      result['status'] = 'unreachable'                # 超时：海外视角不可达，保守保留
-                  else:
-                      result['status'] = 'unreachable'
-              except (socket.timeout, TimeoutError, ConnectionResetError, BrokenPipeError):
-                  result['status'] = 'unreachable'
-              except Exception:  # noqa: BLE001
-                  result['status'] = 'dead'
-              return result
-
-
-          def probe_all(channels):
-              """对所有唯一 URL 并发探测，结果挂到频道条目上。"""
-              if not PROBE_ENABLED:
-                  return {'enabled': False}
-              urls = {url for item in channels.values() for _, url in item['lines']}
-              results = {}
-              with ThreadPoolExecutor(max_workers=PROBE_CONCURRENCY) as ex:
-                  futures = {ex.submit(probe_url, u): u for u in urls}
-                  for fut in as_completed(futures):
-                      results[futures[fut]] = fut.result()
-              for item in channels.values():
-                  item['probe'] = {url: results[url] for _, url in item['lines']}
-              summary = {'enabled': True, 'concurrency': PROBE_CONCURRENCY, 'timeout': PROBE_TIMEOUT,
-                         'total': len(urls), 'alive': 0, 'dead': 0, 'unverified': 0, 'unsupported': 0}
-              for r in results.values():
-                  summary[r['status']] = summary.get(r['status'], 0) + 1
-              return summary
 
 
           # 台标 / EPG 统一走可用的 GitHub 代理：ghfast.top 等经常失效，会导致图标全挂
@@ -442,8 +365,6 @@ jobs:
               if not channels:
                   raise ValueError('No channels; retain previous playlists')
 
-              probe_summary = probe_all(channels)
-
               rank = {key(n): i for i, n in enumerate(n for g in groups for n in g['channels'])}
               output = {k: [] for k, _ in CATEGORIES}
               for ident, item in channels.items():
@@ -459,26 +380,8 @@ jobs:
                   for _, ident, item in sorted(output[slug], key=lambda x: (x[0], x[1])):
                       if not item['lines']:      # 兜底：不给空频道占位
                           continue
-                      probe = item.get('probe', {})
-
-                      def keep_status(st):
-                          if st == 'dead':
-                              return False
-                          if st in ('alive', 'unsupported'):
-                              return True
-                          return KEEP_UNVERIFIED  # forbidden / unreachable / unverified 兜底
-
-                      # 剔除确认死链；KEEP_UNVERIFIED=False 时同时剔除待验证类
-                      kept = [ln for ln in item['lines'] if keep_status(probe.get(ln[1], {}).get('status', 'unknown'))]
-                      # 可用(alive)按首包时间在前，其余兜底在后
-                      def sort_key(ln):
-                          pr = probe.get(ln[1], {})
-                          st = pr.get('status', 'unknown')
-                          alive_rank = 0 if st == 'alive' else 1
-                          ttfb = pr.get('ttfb_ms', -1)
-                          mobile_rank = 0 if is_mobile_line(ln[1]) else 1
-                          return (mobile_rank, alive_rank, ttfb if ttfb and ttfb > 0 else 9_999_999)
-                      kept.sort(key=sort_key)
+                      # 不做连通性检测：移动 / 咪咕线路排前面（广东移动宽带首包最快），其余保持上游顺序
+                      kept = sorted(item['lines'], key=lambda ln: 0 if is_mobile_line(ln[1]) else 1)
                       if MAX_LINES_PER_CHANNEL > 0:
                           kept = kept[:MAX_LINES_PER_CHANNEL]
                       item['kept'] = kept
@@ -494,8 +397,7 @@ jobs:
               emitted_total = sum(v['channels'] for v in counts.values())
               return rendered, {'sources': stats, 'total_channels': emitted_total,
                                  'new_channels': sum(k not in preferred for k in channels),
-                                 'total_lines': len(combined) // 2, 'categories': counts,
-                                 'probe': probe_summary}
+                                 'total_lines': len(combined) // 2, 'categories': counts}
 
 
           def main():
@@ -548,10 +450,9 @@ jobs:
                       'categories': dict(CATEGORIES),
                       'deduplicate': 'normalized channel name + exact URL + single-owner URL',
                       'promo_filter': 'PROMO_BLOCK_DOMAINS + PATH_KEYWORDS + QUERY + fake-host + fragment recursion',
-                      'dead_link_check': 'disabled (no connectivity probe; all parsed lines kept)',
-                      'probe': {'enabled': PROBE_ENABLED, 'concurrency': PROBE_CONCURRENCY,
-                                'timeout': PROBE_TIMEOUT, 'keep_unverified': KEEP_UNVERIFIED,
-                                'max_lines_per_channel': MAX_LINES_PER_CHANNEL},
+                      'dead_link_check': 'disabled (no connectivity probe; every parsed line kept)',
+                      'max_lines_per_channel': MAX_LINES_PER_CHANNEL,
+                      'line_order': 'mobile/migu first, otherwise upstream order',
                       'on_source_failure': 'retain previous complete playlists',
                   }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
                   report.update(status='published', **details)

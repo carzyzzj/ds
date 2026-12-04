@@ -402,7 +402,9 @@ def main(argv=None) -> int:
     state = load_state(state_path)
     required, expected = threshold(sources, state, min_ratio, floor)
     failed = [s['source'] for s in stats if s['error']]
-    if total_routes < required:
+    short = total_routes < required
+    if short and failed:
+        # 有源抓取失败 → 判定为链路问题，保留旧文件，不动历史
         if expected:
             reason = '本次 %d 条，不足历史合计 %d × %.0f%% = %d 条' % (
                 total_routes, expected, min_ratio * 100, required)
@@ -413,6 +415,15 @@ def main(argv=None) -> int:
             if stat['error']:
                 print('[alive]   失败源 %s：%s' % (stat['source'], stat['error']), file=sys.stderr)
         return 1
+    if short and total_routes < floor:
+        print('[alive] 本次仅 %d 条，低于绝对下限 %d 条，保留原文件 %s'
+              % (total_routes, floor, output), file=sys.stderr)
+        return 1
+    if short:
+        # 所有源都抓取成功，只是上游本身变少：照常发布，免得永久卡在旧文件
+        print('[alive] 注意：本次 %d 条低于历史合计 %d 的 %.0f%%，但所有源均抓取成功，'
+              '按上游实际产出发布' % (total_routes, expected, min_ratio * 100),
+              file=sys.stderr)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(content, encoding='utf-8', newline='\n')

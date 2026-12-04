@@ -3,10 +3,10 @@
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cetv1hd
 #EXTINF:-1 tvg-id="CETV-1" tvg-name="CETV-1" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CETV-1.png" group-title="其他",CETV1
 http://38.75.136.137:98/gslb/dsdqpub/cetv1hd.m3u8?auth=testpub
-#EXTINF:-1 group-title="其他",CETV1
-http://120.76.248.139/live/bfgd/4200000135.m3u8
 #EXTINF:-1  tvg-name="CETV1" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
 http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225652/index.m3u8
+#EXTINF:-1  tvg-name="CETV1" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
+http://120.76.248.139/live/bfgd/4200000135.m3u8
 #EXTINF:-1  tvg-name="CETV1" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
 http://39.165.39.49:85/tsfile/live/1090_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1  tvg-name="CETV1" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV1.png" group-title="其他",CETV1
@@ -15,8 +15,6 @@ https://my9.ltd/tv/migu/?pid=923287154
 http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cetv1/50/20240709/index.m3u8?msisdn=20261204040257ea7e7219bb9647d7a8f3820213963bfd&mdspid=&spid=699004&netType=0&sid=5910022150&pid=2028597139&timestamp=20261204040257&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=923287154&ParentNodeID=-99&assertID=5910022150&client_ip=171.8.79.254&SecurityKey=20261204040257&promotionId=&mvid=5900006636&mcid=500020&playurlVersion=WX-A1-9.11.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=26877f55b1ffaa8f44dfd4f65760f832
 #EXTINF:-1 group-title="其他",CETV1
 http://120.237.39.10:9901/tsfile/live/1039_1.m3u8?key=txiptv&playlive=1&down=1
-#EXTINF:-1 group-title="其他",CETV2
-http://120.76.248.139/live/bfgd/4200000492.m3u8
 #EXTINF:-1  tvg-name="CETV2" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV2.png" group-title="其他",CETV2
 http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226425/index.m3u8
 #EXTINF:-1  tvg-name="CETV2" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV2.png" group-title="其他",CETV2
@@ -26,11 +24,13 @@ http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cetv2/50/20240709/index.m3u8
 #EXTINF:-1  tvg-name="CETV2" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV2.png" group-title="其他",CETV2
 http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cetv2/50/20240709/index.m3u8?msisdn=2026120300025781e6a110440147a589032bf0c0780bf2&mdspid=&spid=699004&netType=0&sid=5910022152&pid=2028597139&timestamp=20261203000257&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=923287211&ParentNodeID=-99&assertID=5910022152&client_ip=171.8.79.254&SecurityKey=20261203000257&promotionId=&mvid=5900006638&mcid=500020&playurlVersion=WX-A1-9.11.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=51b82d787b766eba6cfddfc58c6471a9
 #EXTINF:-1 group-title="其他",CETV2
-http://ahmaslt.sohu.blog:8000/hls/21/index.m3u8
-#EXTINF:-1 group-title="其他",CETV2
-http://zmgd.zyrnet.com:8888/hls/49/index.m3u8
+http://120.76.248.139/live/bfgd/4200000492.m3u8
 #EXTINF:-1  tvg-name="CETV2" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV2.png" group-title="其他",CETV2
 http://183.11.239.36:808/hls/78/index.m3u8
+#EXTINF:-1  tvg-name="CETV2" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV2.png" group-title="其他",CETV2
+http://61.138.99.166:10080/hls/18/index.m3u8
+#EXTINF:-1  tvg-name="CETV2" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV2.png" group-title="其他",CETV2
+http://114.254.36.150:8888/rtp/239.3.1.54:4120
 #EXTINF:-1 tvg-id="CETV-3" tvg-name="CETV-3" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CETV-3.png" group-title="其他",CETV3
 http://198.204.228.26/live/cetv3.m3u8
 #EXTINF:-1 tvg-id="CETV-3" tvg-name="CETV-3" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CETV-3.png" group-title="其他",CETV3
@@ -47,14 +47,14 @@ https://my9.ltd/tv/migu/?pid=923287339
 http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cetv4/50/20240709/index.m3u8?msisdn=20261204040257444eef4835154bf4a979c8380a176ad4&mdspid=&spid=699004&netType=0&sid=5910022154&pid=2028597139&timestamp=20261204040257&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=923287339&ParentNodeID=-99&assertID=5910022154&client_ip=171.8.79.254&SecurityKey=20261204040257&promotionId=&mvid=5900006640&mcid=500020&playurlVersion=WX-A1-9.11.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=4ed452b6c5e51aa2c1cf6bb505b36ede
 #EXTINF:-1  tvg-name="CETV4" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV4.png" group-title="其他",CETV4
 http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cetv4/50/20240709/index.m3u8?msisdn=202612030002576501886f06224159b7cec6017060cb33&mdspid=&spid=699004&netType=0&sid=5910022154&pid=2028597139&timestamp=20261203000257&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=923287339&ParentNodeID=-99&assertID=5910022154&client_ip=171.8.79.254&SecurityKey=20261203000257&promotionId=&mvid=5900006640&mcid=500020&playurlVersion=WX-A1-9.11.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=598db22bbb2a868163335aa750bc4ae7
-#EXTINF:-1 group-title="其他",CETV4
-http://ahmaslt.sohu.blog:8000/hls/22/index.m3u8
-#EXTINF:-1 group-title="其他",CETV4
-http://zmgd.zyrnet.com:8888/hls/70/index.m3u8
 #EXTINF:-1  tvg-name="CETV4" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV4.png" group-title="其他",CETV4
 http://183.11.239.36:808/hls/79/index.m3u8
 #EXTINF:-1  tvg-name="CETV4" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV4.png" group-title="其他",CETV4
 http://114.254.36.150:8888/rtp/239.3.1.56:4120
+#EXTINF:-1  tvg-name="CETV4" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV4.png" group-title="其他",CETV4
+http://175.24.134.198:1234/923287339
+#EXTINF:-1  tvg-name="CETV4" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CETV4.png" group-title="其他",CETV4
+http://110.40.170.5:8890/diai/live_iptv.php?id=43&token=sfjfd78tfk
 #EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CHC动作电影.png" group-title="其他",CHC动作电影
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=chcdz
 #EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CHC动作电影.png" group-title="其他",CHC动作电影
@@ -87,10 +87,10 @@ http://107.150.60.122/live/chcjt.m3u8
 http://69.30.245.50/live/chcjt.m3u8
 #EXTINF:-1  tvg-name="CHC家庭影院" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC家庭影院.png" group-title="其他",CHC家庭影院
 http://116.237.170.51:7788/644368373
-#EXTINF:-1 group-title="其他",CHC影迷电影
-http://38.75.136.137:98/gslb/dsdqpub/chchd.m3u8?auth=testpub
 #EXTINF:-1  tvg-name="CHC影迷电影" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC影迷电影.png" group-title="其他",CHC影迷电影
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=chchd
+#EXTINF:-1  tvg-name="CHC影迷电影" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC影迷电影.png" group-title="其他",CHC影迷电影
+http://38.75.136.137:98/gslb/dsdqpub/chchd.m3u8?auth=testpub
 #EXTINF:-1  tvg-name="CHC影迷电影" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC影迷电影.png" group-title="其他",CHC影迷电影
 http://183.237.95.108:9901/tsfile/live/1008_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1  tvg-name="CHC影迷电影" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CHC影迷电影.png" group-title="其他",CHC影迷电影
@@ -175,8 +175,6 @@ http://112.27.5.218:9901/tsfile/live/faacts/1035_1.m3u8?key=txiptv&playlive=1&au
 http://112.99.195.122:65000/tsfile/live/1033_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="广东体育" tvg-name="广东体育" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广东体育.png" group-title="其他",广东体育
 http://38.75.136.137:98/gslb/dsdqpub/gdty.m3u8?auth=testpub
-#EXTINF:-1 group-title="其他",广东体育
-http://116.77.33.98:44330/tsfile/live/1004_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1  tvg-name="广东体育" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/广东体育.png" group-title="其他",广东体育
 http://61.143.43.2:9901/tsfile/live/1001_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1  tvg-name="广东体育" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/广东体育.png" group-title="其他",广东体育
@@ -189,6 +187,8 @@ http://120.198.95.220:9901/tsfile/live/1010_1.m3u8?key=txiptv
 http://183.237.95.108:9901/tsfile/live/1033_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="其他",广东体育
 http://120.238.84.45:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="其他",广东体育
+http://120.237.39.10:9901/tsfile/live/1010_1.m3u8?key=txiptv&playlive=1&down=1
 #EXTINF:-1 group-title="其他",24小时城市联赛轮播台
 http://114.228.118.193:7788/915512915
 #EXTINF:-1 group-title="其他",24小时城市联赛轮播台
@@ -281,10 +281,10 @@ http://mg.cttv.vip/708869532
 http://v.zsbtv.com.cn/lsdream/qTl38me/1000/live.m3u8
 #EXTINF:-1 group-title="其他",中山综合
 http://ikuai.haleeyo.cn:9003/rtp/239.253.43.62:5146
+#EXTINF:-1 group-title="其他",中牟生活
+http://zmgd.zyrnet.com:8888/hls/20/index.m3u8
 #EXTINF:-1 group-title="其他",中牟综合
 http://zmgd.zyrnet.com:8888/hls/19/index.m3u8
-#EXTINF:-1 group-title="其他",之江记录
-https://ali-xwl.cztv.com/live/channel12720Pnew.m3u8
 #EXTINF:-1 group-title="其他",乌兰察布
 http://play1-qk.nmtv.cn/live/1735546836103043.m3u8
 #EXTINF:-1 group-title="其他",乌海
@@ -324,9 +324,9 @@ http://iptv.tapesh.tv/tapesh/playlist.m3u8
 #EXTINF:-1 group-title="其他",优漫卡通
 http://gslbserv.itv.cmvideo.cn:80/5574405527570022182/1.m3u8?channel-id=ystenlive&Contentid=5574405527570022182&livemode=1&stbId=toShengfen&mode=1
 #EXTINF:-1 group-title="其他",优漫卡通
-http://zmgd.zyrnet.com:8888/hls/45/index.m3u8
-#EXTINF:-1 group-title="其他",优漫卡通
 http://106.52.119.159:1234/626064703
+#EXTINF:-1 group-title="其他",优漫卡通
+http://zmgd.zyrnet.com:8888/hls/45/index.m3u8
 #EXTINF:-1 group-title="其他",优漫卡通频道
 http://114.228.118.193:7788/626064703
 #EXTINF:-1 group-title="其他",伪装者
@@ -534,11 +534,11 @@ http://120.238.84.45:9901/tsfile/live/1038_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="其他",嘉佳卡通
 http://38.75.136.137:98/gslb/dsdqpub/gdjjkt.m3u8?auth=testpub
 #EXTINF:-1 group-title="其他",嘉佳卡通
-http://zmgd.zyrnet.com:8888/hls/74/index.m3u8
-#EXTINF:-1 group-title="其他",嘉佳卡通
 http://114.228.118.193:7788/614952364
 #EXTINF:-1 group-title="其他",嘉佳卡通
 https://tv.ygo233.top/relay/gdtv-66.m3u8
+#EXTINF:-1 group-title="其他",嘉佳卡通
+http://zmgd.zyrnet.com:8888/hls/74/index.m3u8
 #EXTINF:-1 group-title="其他",四川乡村
 http://112.195.27.197:85/tsfile/live/1047_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="其他",四川妇女
@@ -560,9 +560,9 @@ http://mg.cttv.vip/637444975
 #EXTINF:-1 group-title="其他",国学频道
 http://123.12.8.224:85/tsfile/live/1020_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="其他",国学频道
-http://117.66.250.157:5003/relay/ysp-gxpd.m3u8
-#EXTINF:-1 group-title="其他",国学频道
 http://117.66.250.157:5003/hntv-194
+#EXTINF:-1 group-title="其他",国学频道
+http://117.66.250.157:5003/relay/ysp-gxpd.m3u8
 #EXTINF:-1 group-title="其他",国际少儿
 http://110.42.62.252:8080/live/sews.m3u8
 #EXTINF:-1 group-title="其他",城市之声广播
@@ -674,13 +674,13 @@ https://tv.ygo233.top/relay/gdtv-99.m3u8
 #EXTINF:-1 group-title="其他",广东台经典剧
 https://tv.ygo233.top/relay/gdtv-100.m3u8
 #EXTINF:-1 group-title="其他",广东珠江
-http://38.75.136.137:98/gslb/dsdqpub/gdzj.m3u8?auth=testpub
-#EXTINF:-1 group-title="其他",广东珠江
 http://120.238.84.45:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="其他",广东珠江
 http://120.237.39.10:9901/tsfile/live/1007_1.m3u8?key=txiptv&playlive=1&down=1
 #EXTINF:-1 group-title="其他",广东珠江
 http://183.62.8.58:50085/tsfile/live/1000_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="其他",广东珠江
+http://38.75.136.137:98/gslb/dsdqpub/gdzj.m3u8?auth=testpub
 #EXTINF:-1 group-title="其他",广东珠江
 https://tv.ygo233.top/relay/gdtv-44.m3u8
 #EXTINF:-1 group-title="其他",广东移动
@@ -749,8 +749,6 @@ http://114.228.118.193:7788/713589837
 http://114.228.118.193:7788/961930269
 #EXTINF:-1 group-title="其他",新动漫
 http://114.240.228.159:7788/961930269
-#EXTINF:-1 group-title="其他",新唐人
-https://ntd02.akamaized.net/HD-NY/tracks-v3a1/mono.m3u8
 #EXTINF:-1 group-title="其他",新唐人
 https://livedata.cloudokyo.cloud/hls/424e5248-02c2-47f3-9435-28877812d25c/hls_480p/video.m3u8
 #EXTINF:-1 group-title="其他",新星综合
@@ -876,9 +874,9 @@ http://171.14.93.38:85/tsfile/live/1006_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="其他",河南乡村
 http://123.12.8.224:85/tsfile/live/1025_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="其他",河南乡村
-http://zmgd.zyrnet.com:8888/hls/28/index.m3u8
-#EXTINF:-1 group-title="其他",河南乡村
 http://123.14.89.92:3333/hntv-152
+#EXTINF:-1 group-title="其他",河南乡村
+http://zmgd.zyrnet.com:8888/hls/28/index.m3u8
 #EXTINF:-1 group-title="其他",河南戏曲
 http://zmgd.zyrnet.com:8888/hls/113/index.m3u8
 #EXTINF:-1 group-title="其他",河南梨园
@@ -903,6 +901,8 @@ http://ls.qingting.fm/live/1671.m3u8
 http://ali-xwl.cztv.com/live/channel121080Plxw.m3u8
 #EXTINF:-1 group-title="其他",浙江之江纪录
 https://ali-xwl.cztv.com/live/channel121080Pnew.m3u8
+#EXTINF:-1 group-title="其他",浙江之江纪录
+https://ali-xwl.cztv.com/live/channel12720Pnew.m3u8
 #EXTINF:-1 group-title="其他",浙江好易购
 http://ali-xwl.cztv.com/live/channel111080Plxw.m3u8
 #EXTINF:-1 group-title="其他",浙江好易购
@@ -953,6 +953,8 @@ http://114.228.118.193:7788/639731826
 https://livepull-tcyzb.sztv.com.cn/live/YSZ_SHZM.m3u8
 #EXTINF:-1 group-title="其他",深圳直播
 https://livepull-tcyzb.sztv.com.cn/live/YSZ_regularlive.m3u8
+#EXTINF:-1 group-title="其他",清晰横版
+https://www.cunshao.com/666666/api/pc.php
 #EXTINF:-1 group-title="其他",清纯风
 https://api.yviii.com/video/i.php
 #EXTINF:-1 group-title="其他",温州私家车音乐广播 FM100.3
@@ -1007,7 +1009,7 @@ https://lhttp.qingting.fm/live/4979/64k.mp3
 http://114.228.118.193:7788/639737327
 #EXTINF:-1 group-title="其他",潮妈辣婆
 http://gslbserv.itv.cmvideo.cn:80/6516734029835465177/1.m3u8?channel-id=ystenlive&Contentid=6516734029835465177&livemode=1&stbId=toShengfen&mode=1
-#EXTINF:-1 group-title="其他",澎湃景区 (2026/4/20上线)
+#EXTINF:-1 group-title="其他",澎湃景区
 https://play-a2.quklive.com/live/1765245429980053.m3u8
 #EXTINF:-1 group-title="其他",灌篮高手
 https://live.ottiptv.cc/yy/1382735626
@@ -1143,8 +1145,6 @@ http://cfss.cc/cdn/dy/975107749.flv
 http://iptv.4666888.xyz/iptv2A.php?id=65
 #EXTINF:-1 group-title="其他",网络热曲
 https://188sp.711888.xyz/188/video.php
-#EXTINF:-1 group-title="其他",网络热曲(默认自动播放注意流量)
-https://www.cunshao.com/666666/api/pc.php
 #EXTINF:-1 group-title="其他",美女
 https://v.nrzj.vip/video.php
 #EXTINF:-1 group-title="其他",老凤祥
@@ -1304,13 +1304,13 @@ http://home.scanflove.com:7788/rtp/235.254.198.77:1584
 #EXTINF:-1 group-title="其他",重庆高网电影
 http://home.scanflove.com:7788/rtp/235.254.198.95:1656
 #EXTINF:-1 group-title="其他",重温经典
-http://38.75.136.137:98/gslb/dsdqpub/cwjd.m3u8?auth=testpub
-#EXTINF:-1 group-title="其他",重温经典
-http://116.77.33.98:44330/tsfile/live/1015_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="其他",重温经典
 http://110.53.235.13:10085/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="其他",重温经典
 http://112.27.5.218:9901/tsfile/live/1012_1.m3u8
+#EXTINF:-1 group-title="其他",重温经典
+http://38.75.136.137:98/gslb/dsdqpub/cwjd.m3u8?auth=testpub
+#EXTINF:-1 group-title="其他",重温经典
+http://116.77.33.98:44330/tsfile/live/1015_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="其他",重温经典
 http://zmgd.zyrnet.com:8888/hls/29/index.m3u8
 #EXTINF:-1 group-title="其他",重温经典

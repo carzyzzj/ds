@@ -27,10 +27,10 @@ http://120.237.39.10:9901/tsfile/live/1036_1.m3u8?key=txiptv&playlive=1&down=1
 http://120.198.95.220:9901/tsfile/live/1036_1.m3u8?key=txiptv&playlive=1&down=1
 #EXTINF:-1 group-title="港澳台频道",凤凰资讯
 http://120.234.44.98:18180/TV00000000000000000009@HHZT
-#EXTINF:-1 group-title="港澳台频道",凤凰资讯
-http://zmgd.zyrnet.com:8888/hls/109/index.m3u8
 #EXTINF:-1  tvg-name="凤凰资讯" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/凤凰资讯.png" group-title="港澳台频道",凤凰资讯
 http://cc.123.rr.kg/163189/fhzx
+#EXTINF:-1  tvg-name="凤凰资讯" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/凤凰资讯.png" group-title="港澳台频道",凤凰资讯
+https://cdn.qd.je/163189/fhzx
 #EXTINF:-1 group-title="港澳台频道",凤凰香港
 http://120.234.44.98:18180/TV00000000000000000024@HHZT
 #EXTINF:-1 tvg-id="凤凰香港" tvg-name="凤凰香港" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/凤凰香港台.png" catchup="append" catchup-source="?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" group-title="港澳台频道",凤凰香港
@@ -48,8 +48,6 @@ http://cdn6.163189.xyz/163189/fhhk
 #EXTINF:-1  tvg-name="凤凰香港" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/凤凰香港.png" group-title="港澳台频道",凤凰香港
 https://cdn.iptv8k.top/dl/jrys.php?id=18&time=20240926215313&ip=111.229.253.40
 #EXTINF:-1 group-title="港澳台频道",TVB翡翠台
-http://116.77.33.98:44330/tsfile/live/1008_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="港澳台频道",TVB翡翠台
 http://120.238.84.45:9901/tsfile/live/1103_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="港澳台频道",TVB翡翠台
 http://120.237.39.10:9901/tsfile/live/1004_1.m3u8?key=txiptv&playlive=1&down=1
@@ -57,6 +55,8 @@ http://120.237.39.10:9901/tsfile/live/1004_1.m3u8?key=txiptv&playlive=1&down=1
 http://120.234.44.98:18180/TV00000000000000000032@HHZT
 #EXTINF:-1 group-title="港澳台频道",TVB翡翠台
 http://120.198.95.220:9901/tsfile/live/1004_1.m3u8?key=txiptv&playlive=1&down=1
+#EXTINF:-1 group-title="港澳台频道",TVB翡翠台
+http://116.77.33.98:44330/tsfile/live/1008_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1  tvg-name="TVB翡翠台" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/TVB翡翠台.png" group-title="港澳台频道",TVB翡翠台
 https://cdn.qd.je/163189/jade
 #EXTINF:-1  tvg-name="TVB翡翠台" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/TVB翡翠台.png" group-title="港澳台频道",TVB翡翠台
@@ -283,6 +283,8 @@ rtmp://f13h.mine.nu/sat/tv761
 http://iptv.4666888.xyz/iptv2A.php?id=32
 #EXTINF:-1 group-title="港澳台频道",NTD
 https://surl.top/tUkAhJ
+#EXTINF:-1 group-title="港澳台频道",NTD
+https://ntd02.akamaized.net/HD-NY/tracks-v3a1/mono.m3u8
 #EXTINF:-1 group-title="港澳台频道",RHK31
 http://120.234.44.98:18180/TV00000000000000000019@HHZT
 #EXTINF:-1 group-title="港澳台频道",RHK32
@@ -332,11 +334,11 @@ http://iptv.4666888.xyz/iptv2A.php?id=48
 #EXTINF:-1 group-title="港澳台频道",东森超视
 rtmp://f13h.mine.nu/sat/tv331
 #EXTINF:-1 group-title="港澳台频道",中天新闻
-https://d2jc41c1shgcol.cloudfront.net/live/CtiNEWS1/playlist.m3u8
-#EXTINF:-1 group-title="港澳台频道",中天新闻
 https://surl.top/Qx8mNA
 #EXTINF:-1 group-title="港澳台频道",中天新闻
 https://my5353.com/ztxw
+#EXTINF:-1 group-title="港澳台频道",中天新闻
+https://d2jc41c1shgcol.cloudfront.net/live/CtiNEWS1/playlist.m3u8
 #EXTINF:-1 group-title="港澳台频道",中视
 rtmp://f13h.mine.nu/sat/tv091
 #EXTINF:-1 group-title="港澳台频道",中视
@@ -372,19 +374,19 @@ http://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/playlist.m3u8
 #EXTINF:-1 group-title="港澳台频道",寰宇新闻
 http://128.14.206.166/pull-f5.flive.douyincdn.com/live/hyxw.flv
 #EXTINF:-1 group-title="港澳台频道",明珠台
-http://116.77.33.98:44330/tsfile/live/1009_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 group-title="港澳台频道",明珠台
 http://120.238.84.45:9901/tsfile/live/1000_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="港澳台频道",明珠台
 http://120.234.44.98:18180/TV00000000000000000035@HHZT
+#EXTINF:-1 group-title="港澳台频道",明珠台
+http://116.77.33.98:44330/tsfile/live/1009_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 group-title="港澳台频道",民视影剧
 http://iptv.4666888.xyz/iptv2A.php?id=53
-#EXTINF:-1 group-title="港澳台频道",民视新闻
-https://livedata.cloudokyo.cloud/hls/094041f3-7cb6-4dd1-a2e6-de1b1e6c8d29/hls_1080p/video.m3u8
 #EXTINF:-1 group-title="港澳台频道",民视新闻
 https://d2jc41c1shgcol.cloudfront.net/live/ftvnewsqt/playlist.m3u8
 #EXTINF:-1 group-title="港澳台频道",民视新闻
 http://211.72.174.95:8117/0.ts
+#EXTINF:-1 group-title="港澳台频道",民视新闻
+https://livedata.cloudokyo.cloud/hls/094041f3-7cb6-4dd1-a2e6-de1b1e6c8d29/hls_1080p/video.m3u8
 #EXTINF:-1 group-title="港澳台频道",民视综艺
 http://iptv.4666888.xyz/iptv2A.php?id=46
 #EXTINF:-1 group-title="港澳台频道",澳视澳门

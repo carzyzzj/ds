@@ -1,17 +1,61 @@
 #EXTM3U
-# DS1 · GitHub 代理订阅地址汇总（gh-proxy.org）
-# 每行一个地址，复制到播放器的"订阅/添加链接"即可使用；直连 raw 不稳时走这里。
-#EXTINF:-1 group-title="订阅地址",全量 all
+# DS1 订阅地址汇总 —— 每个列表给出 4 条线路，任选一条，内容完全一致
+# 线路自上而下按实测速度排序，第一条不通就换下一条；原始直链：
+#   https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/{列表名}.m3u
+# 本文件由 scripts/build_proxy_links.py 自动生成，请勿手改
+#EXTINF:-1 group-title="全量",全量 | all
+https://gh-proxy.com/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/all.m3u
+#EXTINF:-1 group-title="全量",全量 | all · gh-proxy.org
 https://gh-proxy.org/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/all.m3u
-#EXTINF:-1 group-title="订阅地址",央视 cctv
+#EXTINF:-1 group-title="全量",全量 | all · ghproxy.net
+https://ghproxy.net/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/all.m3u
+#EXTINF:-1 group-title="全量",全量 | all · jsDelivr
+https://cdn.jsdelivr.net/gh/carzyzzj/ds@main/playlists/all.m3u
+#EXTINF:-1 group-title="央视",央视 | cctv
+https://gh-proxy.com/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/cctv.m3u
+#EXTINF:-1 group-title="央视",央视 | cctv · gh-proxy.org
 https://gh-proxy.org/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/cctv.m3u
-#EXTINF:-1 group-title="订阅地址",地方台 local
+#EXTINF:-1 group-title="央视",央视 | cctv · ghproxy.net
+https://ghproxy.net/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/cctv.m3u
+#EXTINF:-1 group-title="央视",央视 | cctv · jsDelivr
+https://cdn.jsdelivr.net/gh/carzyzzj/ds@main/playlists/cctv.m3u
+#EXTINF:-1 group-title="地方台",地方台 | local
+https://gh-proxy.com/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/local.m3u
+#EXTINF:-1 group-title="地方台",地方台 | local · gh-proxy.org
 https://gh-proxy.org/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/local.m3u
-#EXTINF:-1 group-title="订阅地址",港澳台 hmt
+#EXTINF:-1 group-title="地方台",地方台 | local · ghproxy.net
+https://ghproxy.net/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/local.m3u
+#EXTINF:-1 group-title="地方台",地方台 | local · jsDelivr
+https://cdn.jsdelivr.net/gh/carzyzzj/ds@main/playlists/local.m3u
+#EXTINF:-1 group-title="港澳台",港澳台 | hmt
+https://gh-proxy.com/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/hmt.m3u
+#EXTINF:-1 group-title="港澳台",港澳台 | hmt · gh-proxy.org
 https://gh-proxy.org/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/hmt.m3u
-#EXTINF:-1 group-title="订阅地址",国际 international
+#EXTINF:-1 group-title="港澳台",港澳台 | hmt · ghproxy.net
+https://ghproxy.net/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/hmt.m3u
+#EXTINF:-1 group-title="港澳台",港澳台 | hmt · jsDelivr
+https://cdn.jsdelivr.net/gh/carzyzzj/ds@main/playlists/hmt.m3u
+#EXTINF:-1 group-title="国际",国际 | international
+https://gh-proxy.com/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/international.m3u
+#EXTINF:-1 group-title="国际",国际 | international · gh-proxy.org
 https://gh-proxy.org/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/international.m3u
-#EXTINF:-1 group-title="订阅地址",其他 other
+#EXTINF:-1 group-title="国际",国际 | international · ghproxy.net
+https://ghproxy.net/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/international.m3u
+#EXTINF:-1 group-title="国际",国际 | international · jsDelivr
+https://cdn.jsdelivr.net/gh/carzyzzj/ds@main/playlists/international.m3u
+#EXTINF:-1 group-title="其他",其他 | other
+https://gh-proxy.com/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/other.m3u
+#EXTINF:-1 group-title="其他",其他 | other · gh-proxy.org
 https://gh-proxy.org/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/other.m3u
-#EXTINF:-1 group-title="订阅地址",精选 alive
+#EXTINF:-1 group-title="其他",其他 | other · ghproxy.net
+https://ghproxy.net/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/other.m3u
+#EXTINF:-1 group-title="其他",其他 | other · jsDelivr
+https://cdn.jsdelivr.net/gh/carzyzzj/ds@main/playlists/other.m3u
+#EXTINF:-1 group-title="精选",精选 | alive
+https://gh-proxy.com/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/alive.m3u
+#EXTINF:-1 group-title="精选",精选 | alive · gh-proxy.org
 https://gh-proxy.org/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/alive.m3u
+#EXTINF:-1 group-title="精选",精选 | alive · ghproxy.net
+https://ghproxy.net/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/alive.m3u
+#EXTINF:-1 group-title="精选",精选 | alive · jsDelivr
+https://cdn.jsdelivr.net/gh/carzyzzj/ds@main/playlists/alive.m3u

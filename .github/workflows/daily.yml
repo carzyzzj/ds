@@ -572,6 +572,9 @@ jobs:
         # 失败时保留上一次的 alive.m3u，不阻断主流程。
         continue-on-error: true
         run: python scripts/fetch_alive.py
+      - name: Rebuild playlists/proxy.m3u subscription index
+        # 跟着列表文件自动重建订阅地址汇总，列表增删或改名都不会失效
+        run: python scripts/build_proxy_links.py
       - name: Publish playlists and report
         run: |
           cat reports/latest.json >> "$GITHUB_STEP_SUMMARY"

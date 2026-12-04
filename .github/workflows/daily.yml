@@ -501,6 +501,11 @@ jobs:
 
           if __name__ == '__main__':
               main()
+      - name: Refresh playlists/alive.m3u from external subscription
+        # 独立产物：抓取订阅链接，只做清洗去重，不做连通性探测；
+        # 失败时保留上一次的 alive.m3u，不阻断主流程。
+        continue-on-error: true
+        run: python scripts/fetch_alive.py
       - name: Publish playlists and report
         run: |
           cat reports/latest.json >> "$GITHUB_STEP_SUMMARY"

@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-05T03:41:56.125937+00:00",
+  "time": "2026-12-06T03:20:47.731807+00:00",
   "status": "published",
   "policy": "dsj-all-other-sources-channel-list-five-categories-with-promo-filter-no-probe",
   "sources": [
@@ -15,13 +15,13 @@
       "mobile_blocked": 0
     },
     {
-      "source": "Best-fan IPTV / cn_all_status.m3u8",
+      "source": "Guovin IPv4 / ipv4.m3u",
       "scope": "channel-list",
-      "entries": 408,
-      "added": 383,
-      "duplicates": 21,
+      "entries": 277,
+      "added": 188,
+      "duplicates": 14,
       "invalid": 0,
-      "filtered": 4,
+      "filtered": 75,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
@@ -29,41 +29,52 @@
       "source": "bang359/dsj / dsj.txt",
       "scope": "all",
       "entries": 376,
-      "added": 345,
-      "duplicates": 31,
+      "added": 326,
+      "duplicates": 50,
       "invalid": 1,
       "filtered": 0,
       "promo_blocked": 277,
       "mobile_blocked": 0
     },
     {
-      "source": "Guovin IPv4 / ipv4.m3u",
+      "source": "Best-fan IPTV / cn_all_status.m3u8",
       "scope": "channel-list",
-      "entries": 277,
-      "added": 128,
-      "duplicates": 74,
+      "entries": 364,
+      "added": 317,
+      "duplicates": 46,
       "invalid": 0,
-      "filtered": 75,
+      "filtered": 1,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
     {
       "source": "CCSH/IPTV / live.m3u",
       "scope": "channel-list",
-      "entries": 4657,
-      "added": 1484,
-      "duplicates": 365,
+      "entries": 4706,
+      "added": 1498,
+      "duplicates": 362,
       "invalid": 34,
-      "filtered": 2808,
-      "promo_blocked": 231,
+      "filtered": 2846,
+      "promo_blocked": 233,
+      "mobile_blocked": 0
+    },
+    {
+      "source": "bang359/dsj / iphone.txt",
+      "scope": "all",
+      "entries": 81,
+      "added": 46,
+      "duplicates": 35,
+      "invalid": 2,
+      "filtered": 0,
+      "promo_blocked": 0,
       "mobile_blocked": 0
     },
     {
       "source": "bang359/dsj / dsjcs.txt",
       "scope": "all",
       "entries": 1230,
-      "added": 1066,
-      "duplicates": 164,
+      "added": 1058,
+      "duplicates": 172,
       "invalid": 34,
       "filtered": 0,
       "promo_blocked": 0,
@@ -81,35 +92,13 @@
       "mobile_blocked": 0
     },
     {
-      "source": "bang359/dsj / iphone.txt",
-      "scope": "all",
-      "entries": 81,
-      "added": 64,
-      "duplicates": 17,
-      "invalid": 2,
-      "filtered": 0,
-      "promo_blocked": 0,
-      "mobile_blocked": 0
-    },
-    {
-      "source": "vbskycn/iptv IPv4 / iptv4.m3u",
+      "source": "YueChan/Live / IPTV.m3u",
       "scope": "channel-list",
-      "entries": 329,
-      "added": 6,
-      "duplicates": 29,
-      "invalid": 0,
-      "filtered": 294,
-      "promo_blocked": 0,
-      "mobile_blocked": 0
-    },
-    {
-      "source": "Kimentanm/aptv / iptv.m3u",
-      "scope": "channel-list",
-      "entries": 120,
-      "added": 65,
-      "duplicates": 2,
-      "invalid": 0,
-      "filtered": 53,
+      "entries": 95,
+      "added": 53,
+      "duplicates": 0,
+      "invalid": 1,
+      "filtered": 42,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
@@ -125,13 +114,24 @@
       "mobile_blocked": 0
     },
     {
-      "source": "YueChan/Live / IPTV.m3u",
+      "source": "Kimentanm/aptv / iptv.m3u",
       "scope": "channel-list",
-      "entries": 95,
-      "added": 53,
-      "duplicates": 0,
-      "invalid": 1,
-      "filtered": 42,
+      "entries": 120,
+      "added": 65,
+      "duplicates": 2,
+      "invalid": 0,
+      "filtered": 53,
+      "promo_blocked": 0,
+      "mobile_blocked": 0
+    },
+    {
+      "source": "vbskycn/iptv IPv4 / iptv4.m3u",
+      "scope": "channel-list",
+      "entries": 337,
+      "added": 10,
+      "duplicates": 28,
+      "invalid": 0,
+      "filtered": 299,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
@@ -158,8 +158,8 @@
       "mobile_blocked": 0
     }
   ],
-  "total_channels": 942,
-  "new_channels": 807,
+  "total_channels": 943,
+  "new_channels": 808,
   "total_lines": 2024,
   "categories": {
     "cctv": {
@@ -179,7 +179,7 @@
       "lines": 115
     },
     "other": {
-      "channels": 501,
+      "channels": 502,
       "lines": 703
     }
   }

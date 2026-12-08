@@ -51,10 +51,6 @@ http://onair1.cpbc.co.kr:1935/tv/smil:live.smil/playlist.m3u8
 rtmp://f13h.mine.nu/sat/tv731
 #EXTINF:-1 group-title="国际频道",DAZN2
 rtmp://f13h.mine.nu/sat/tv741
-#EXTINF:-1 group-title="国际频道",Desire
-http://88.212.7.11/live/test_desire_hd_hevc/playlist.m3u8
-#EXTINF:-1 group-title="国际频道",Dorcel
-http://88.212.7.11/live/test_dorcel_hd_hevc/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",EBS+2
 http://ebsonairios.ebs.co.kr/plus2tablet500k/tablet500k/plus2tablet500k.index.m3u8
 #EXTINF:-1 group-title="国际频道",EBS-KIDS
@@ -79,8 +75,6 @@ http://ebsonairios.ebs.co.kr/plus3familypc/familypc1m/playlist.m3u8
 http://ebsonairios.ebs.co.kr/plus3tablet500k/tablet500k/plus3tablet500k.index.m3u8
 #EXTINF:-1 group-title="国际频道",EBSi
 http://ebsonairios.ebs.co.kr/plus1tablet500k/tablet500k/plus1tablet500k.index.m3u8
-#EXTINF:-1 group-title="国际频道",Eroxxx
-http://88.212.7.11/live/test_eroxxx_hd_hevc/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",EWTN Africa Asia
 https://cdn3.wowza.com/1/ZVBYYXFLLzE0c3NC/Qk1FMURC/hls/live/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",EWTN Asia-Pacific
@@ -121,8 +115,6 @@ http://119.77.96.184:1935/chn05/chn05/chunklist.m3u
 http://119.77.96.184:1935/chn05/chn05/chunklist.m3u8
 #EXTINF:-1 group-title="国际频道",KCTV 광주 CH05
 http://119.77.96.184:1935/chn05/chn05/playlist.m3u8
-#EXTINF:-1 group-title="国际频道",Leo
-http://88.212.7.11/live/test_leo_hd_hevc/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",Lotte OneTV
 https://onetvhlslive.lotteimall.com/lotteonetvlive/lotteonetvlive.mp4.m3u8
 #EXTINF:-1 group-title="国际频道",MBC Andong (안동 MBC)
@@ -155,8 +147,6 @@ https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8
 http://nonghyup.flive.skcdn.com/nonghyup/_definst_/nhlive/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",NowSports1
 http://iptv.4666888.xyz/iptv2A.php?id=11
-#EXTINF:-1 group-title="国际频道",Reality Kings
-http://88.212.7.11/live/test_realitykings_sd_hevc/playlist.m3u8
 #EXTINF:-1 group-title="国际频道",RNA
 http://5ddfc48289114.streamlock.net/CHsoom/LIVE/playist.m3u8
 #EXTINF:-1 group-title="国际频道",ROCK_Action

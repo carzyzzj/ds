@@ -2,7 +2,7 @@
 # DS1 订阅地址汇总 —— 每个列表给出 3 条线路，任选一条，内容完全一致
 # 线路自上而下按实测速度排序，第一条不通就换下一条；原始直链：
 #   https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/{列表名}.m3u
-# 线路为生成时实测结果（4/27 可用，按快慢排序，实测于GitHub Actions 海外机房）：gh-proxy.com 0.03s、gh-proxy.org 0.03s、ghfast.top 0.38s
+# 线路为生成时实测结果（4/27 可用，按快慢排序，实测于GitHub Actions 海外机房）：gh-proxy.com 0.04s、gh-proxy.org 0.04s、ghfast.top 0.14s
 # 本文件由 scripts/build_proxy_links.py 自动生成，请勿手改
 #EXTINF:-1 group-title="全量",全量 | all
 https://gh-proxy.com/https://raw.githubusercontent.com/carzyzzj/ds/refs/heads/main/playlists/all.m3u

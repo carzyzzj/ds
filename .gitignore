@@ -1,0 +1,19 @@
+# 本机 / 运行时垃圾，别提交
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 生成过程中的临时文件
+*.m3u.tmp
+*.m3u.bak
+reports/*.log
+reports/latest.json.tmp
+/tmp_run/
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

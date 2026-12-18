@@ -28,7 +28,8 @@ jobs:
           1. 并发抓取 config/sources.json 中启用的上游 m3u / txt；
           2. 频道名规范化、同频道同 URL 去重、五类分类；
           3. 推广 / 跳转包装源按内置黑名单剔除；
-          4. （可选）并发探测每条线路连通性，剔除确认死链，可用线路按首包时间排序；
+          4. 不做任何连通性 / 测速探测，只按「移动优先 + 清晰度标记」排序，
+             同频道的多条线路共用 tvg-id / tvg-name，显示名加「线路N」；
           5. 每频道限保留 N 条，输出 playlists/*.m3u 与 reports/latest.json。
 
           在 GitHub Actions 中由 daily.yml 调用；本地可直接运行做调试：
@@ -51,6 +52,9 @@ jobs:
           sys.path.insert(0, 'scripts')
           from tvnaming import format_display, normalize_name as tv_normalize  # noqa: E402
           from promo import is_promo_url  # noqa: E402
+          # 渲染规则（tvg-id / tvg-name / 线路号 / 排序 / 台标）与精选列表共用一份
+          from lineup import (channel_count, extinf, extra_lines, is_mobile_line,  # noqa: E402
+                              line_rank, logo_for, pick_logo)
 
           # ===================== 可调参数 =====================
           MAX_LINES_PER_CHANNEL = 8         # 每个频道最多保留几条线路；0 = 不限，靠这个控体积
@@ -58,6 +62,7 @@ jobs:
           CATEGORY_RETAIN_MIN = 20         # 频道数太少的分类不参与保护（避免空列表锁死）
           UPSTREAM_FETCH_CONCURRENCY = 4    # 上游源抓取并发数
           UPSTREAM_RETRY = 1                # 上游源抓取失败重试次数
+          MAX_SOURCE_FAILURE_RATIO = 0.3    # 失败源超过该比例即整轮作废，保留上一版列表
           FETCH_USER_AGENT = 'my-tv-sources/4.0'
           # ==================================================
 
@@ -74,19 +79,7 @@ jobs:
           JUNK_EXACT = frozenset({
               '人生是道选择题',
           })
-          # 移动/咪咕系特征：广东移动宽带上首包最快，海外机房探测会误判为超时，故单独加权
-          MOBILE_HINT = re.compile(r'migu|mcdn|gslb|chinamobile|139\.com|tsfile|:9901|:9906', re.I)
-
-
-          def is_mobile_line(url):
-              """识别移动/咪咕系线路。这类源在移动宽带上最快，但在 GitHub 海外机房常被判超时。"""
-              if MOBILE_HINT.search(url):
-                  return True
-              try:
-                  host = (urllib.parse.urlparse(url).hostname or '')
-              except Exception:
-                  return False
-              return bool(re.match(r'^120\.', host))
+          # 移动 / 咪咕线路判定与线路排序在 scripts/lineup.py（主列表与精选列表共用）
 
 
           # CCTV 数字频道后面的“综合/财经…”属于频道全名的一部分，归一化时并入官方简写
@@ -137,22 +130,34 @@ jobs:
 
 
           def parse(text):
+              """产出 (台名, url, EXTINF 属性, 分类提示, 额外指令行)。
+
+              额外指令行指 #EXTVLCOPT / #EXTHTTP / #KODIPROP：部分源必须带 UA 或
+              Referer 才播得动，以前整行丢弃会导致播放器直接报错，现在原样带下去。
+              """
               lines = text.lstrip('﻿').splitlines()
               if lines and lines[0].strip().startswith('#EXTM3U'):
                   pending = None
+                  extra = []
                   for line in lines[1:]:
                       line = line.strip()
                       if line.startswith('#EXTINF:'):
                           pending = line
-                      elif line and not line.startswith('#'):
+                          extra = []
+                      elif line.startswith('#'):
+                          if pending and line.split(':', 1)[0] in (
+                                  '#EXTVLCOPT', '#EXTHTTP', '#KODIPROP', '#EXTVLC'):
+                              extra.append(line)
+                      elif line:
                           if pending and ',' in pending:
                               meta, name = pending.rsplit(',', 1)
                               match = re.search(r'group-title="([^"]*)"', meta)
                               attrs = re.findall(r'(?:tvg-)?(country|language)="([^"]*)"', meta, re.I)
                               hint = ' '.join([match[1] if match else ''] +
                                               [k.lower() + ':' + v for k, v in attrs])
-                              yield name.strip(), line, meta, hint
+                              yield name.strip(), line, meta, hint, extra
                           pending = None
+                          extra = []
               else:
                   group = ''
                   for line in lines:
@@ -163,7 +168,7 @@ jobs:
                           group = name.strip()
                           continue
                       for url in urls.split('#'):
-                          yield name.strip(), url.split('$', 1)[0].strip(), '#EXTINF:-1', group
+                          yield name.strip(), url.split('$', 1)[0].strip(), '#EXTINF:-1', group, []
 
 
           # 分类规则：清单优先，其余按台名特征识别，避免清单外频道全掉进兜底
@@ -289,7 +294,7 @@ jobs:
                   stat = {'source': label, 'scope': 'all' if include_all else 'channel-list',
                           'entries': 0, 'added': 0, 'duplicates': 0, 'invalid': 0,
                           'filtered': 0, 'promo_blocked': 0, 'mobile_blocked': 0}
-                  for original, url, meta, group in parse(text):
+                  for original, url, meta, group, extra in parse(text):
                       meta = fix_assets(meta)   # 台标 / EPG 统一代理，避免失效域名写进列表
                       name = normalize(original)
                       if (not name or JUNK_NAME.search(name) or name in JUNK_EXACT
@@ -322,11 +327,11 @@ jobs:
                           stat['duplicates'] += 1
                       else:
                           item['seen'].add(url)
-                          meta = re.sub(r'\s+group-title="[^"]*"', '', meta)
-                          item['lines'].append((meta, url))
+                          item['lines'].append((meta, extra_lines(extra), url))
                           stat['added'] += 1
                   if not stat['entries']:
-                      raise ValueError('No valid entries: ' + label)
+                      # 单个源返回空/被截断：记为告警，不再拖垮整轮（配置里标 critical 的源才致命）
+                      stat['error'] = 'no valid entries'
                   stats.append(stat)
               if not channels:
                   raise ValueError('No channels; retain previous playlists')
@@ -341,47 +346,82 @@ jobs:
               counts = {}
               retained = []
               bodies = []
+              multi_channels = 0
+              logo_filled = 0
+              # 上游把同一个台写成两种名字时，格式化后是同一个显示名：线路合并到先出现的那条，
+              # 否则播放器里会出现两个同名台（台标、EPG 也会打架）
+              display_of = {ident: format_display(tv_normalize(item['name']))
+                            for slug, _ in CATEGORIES for _, ident, item in output[slug]}
+              owners = {}
+              merged = set()
+              for slug, _ in CATEGORIES:
+                  for _, ident, item in output[slug]:
+                      display = display_of[ident]
+                      owner = owners.get(display)
+                      if owner is None:
+                          owners[display] = ident
+                          continue
+                      target = channels[owner]
+                      for meta, extra, url in item['lines']:
+                          if url not in target['seen']:
+                              target['seen'].add(url)
+                              target['lines'].append((meta, extra, url))
+                      merged.add(ident)
               for slug, label in CATEGORIES:
                   records = []
-                  pass
+                  emitted = 0
                   for _, ident, item in sorted(output[slug], key=lambda x: (x[0], x[1])):
-                      if not item['lines']:      # 兜底：不给空频道占位
+                      if ident in merged or not item['lines']:   # 兜底：不给空频道占位
                           continue
-                      # 不做连通性检测：移动 / 咪咕线路排前面（广东移动宽带首包最快），其余保持上游顺序
-                      kept = sorted(item['lines'], key=lambda ln: 0 if is_mobile_line(ln[1]) else 1)
+                      # 不做连通性检测：移动 / 咪咕线路排前面（广东移动宽带首包最快），
+                      # 同类里清晰度高的在前，其余保持上游顺序
+                      ordered = [line for _, line in sorted(
+                          enumerate(item['lines']),
+                          key=lambda pair: line_rank(pair[0], pair[1][2], pair[1][0]))]
                       if MAX_LINES_PER_CHANNEL > 0:
-                          kept = kept[:MAX_LINES_PER_CHANNEL]
-                      item['kept'] = kept
-                      if not kept:
+                          ordered = ordered[:MAX_LINES_PER_CHANNEL]
+                      if not ordered:
                           continue
-                      for meta, url in kept:
-                          # 清单里的台名也过一遍通用清洗（内蒙→内蒙古、新闻台→新闻），再套地域前缀
-                          display = format_display(tv_normalize(item['name']))
-                          records.extend([meta + ' group-title="' + label + '",' + display, url])
+                      # 清单里的台名也过一遍通用清洗（内蒙→内蒙古、新闻台→新闻），再套地域前缀
+                      display = display_of[ident]
+                      # 一个台只用一个台标：优先取本台线路里最常见的，其次按台名兜底
+                      logo = pick_logo([meta for meta, _, _ in ordered]) or logo_for(display)
+                      if logo and not pick_logo([meta for meta, _, _ in ordered]):
+                          logo_filled += 1
+                      if len(ordered) > 1:
+                          multi_channels += 1
+                      emitted += 1
+                      for index, (meta, extra, url) in enumerate(ordered, 1):
+                          # 属性统一重建：同台所有线路共用 tvg-id / tvg-name，显示名带线路号
+                          records.append(extinf(display, label, index, logo))
+                          records.extend(extra)
+                          records.append(url)
                   text = '\n'.join(['#EXTM3U'] + records) + '\n'
-                  new_names = {ln.rsplit(',', 1)[-1] for ln in records if ln.startswith('#EXTINF')}
-                  emitted = len(new_names)
                   # 质量闸门：某分类骤降（多半是上游返回了被截断的内容）就保留旧文件，不发布残缺列表
                   previous = Path('playlists/' + slug + '.m3u')
                   if previous.exists():
                       old_text = previous.read_text(encoding='utf-8')
-                      old_names = {ln.rsplit(',', 1)[-1] for ln in old_text.splitlines()
-                                   if ln.startswith('#EXTINF')}
-                      if len(old_names) >= CATEGORY_RETAIN_MIN and emitted < len(old_names) * CATEGORY_RETAIN_RATIO:
-                          retained.append({'category': slug, 'parsed': emitted, 'previous': len(old_names)})
+                      old_channels = channel_count(old_text)
+                      if old_channels >= CATEGORY_RETAIN_MIN \
+                              and emitted < old_channels * CATEGORY_RETAIN_RATIO:
+                          retained.append({'category': slug, 'parsed': emitted,
+                                           'previous': old_channels})
                           text = old_text
-                          emitted = len(old_names)
+                          emitted = old_channels
                   bodies.append(text.split('\n', 1)[1] if '\n' in text else '')
                   rendered[slug] = text
                   counts[slug] = {'channels': emitted,
-                                  'lines': sum(1 for ln in text.splitlines() if ln and not ln.startswith('#'))}
+                                  'lines': sum(1 for ln in text.splitlines()
+                                               if ln and not ln.startswith('#'))}
               rendered['all'] = '#EXTM3U\n' + ''.join(bodies)
-              combined = rendered['all']
               emitted_total = sum(v['channels'] for v in counts.values())
               return rendered, {'sources': stats, 'total_channels': emitted_total,
                                  'retained_categories': retained,
+                                 'multi_line_channels': multi_channels,
+                                 'logo_filled': logo_filled,
                                  'new_channels': sum(k not in preferred for k in channels),
-                                 'total_lines': sum(v['lines'] for v in counts.values()), 'categories': counts}
+                                 'total_lines': sum(v['lines'] for v in counts.values()),
+                                 'categories': counts}
 
 
           def main():
@@ -413,11 +453,25 @@ jobs:
                               resources.append((label, text, include_all, bool(source.get('mobile_only'))))
                               hashes[target] = hashlib.sha256(text.encode('utf-8')).hexdigest()
                           except Exception as e:  # noqa: BLE001
-                              fetch_errors.append({'source': label, 'reason': str(e)})
-                  if fetch_errors:
-                      raise ValueError('Upstream fetch failed: ' + json.dumps(fetch_errors, ensure_ascii=False))
+                              fetch_errors.append({'source': label, 'reason': str(e),
+                                                   'critical': bool(source.get('critical'))})
+                  # 单个上游挂掉不再拖垮整轮：只在「标了 critical」或「失败源过多」时才判失败，
+                  # 否则照常发布，并在报告里列出失败源（质量闸门会兜住骤降的分类）
+                  if not resources:
+                      raise ValueError('All upstream sources failed: ' + json.dumps(
+                          fetch_errors, ensure_ascii=False))
+                  critical = [e for e in fetch_errors if e['critical']]
+                  if critical:
+                      raise ValueError('Critical upstream fetch failed: ' + json.dumps(
+                          critical, ensure_ascii=False))
+                  if len(fetch_errors) > max(1, int(len(targets) * MAX_SOURCE_FAILURE_RATIO)):
+                      # 失败源太多说明是网络/上游整体故障，宁可保留上一版完整列表
+                      raise ValueError('Too many upstream failures (%d/%d): %s' % (
+                          len(fetch_errors), len(targets),
+                          json.dumps(fetch_errors, ensure_ascii=False)))
 
                   rendered, details = merge(resources, groups)
+                  details['failed_sources'] = fetch_errors
                   for slug, text in rendered.items():
                       temporary = Path('playlists/' + slug + '.m3u.tmp')
                       temporary.write_text(text, encoding='utf-8', newline='\n')
@@ -436,8 +490,10 @@ jobs:
                       'promo_filter': 'PROMO_BLOCK_DOMAINS + PATH_KEYWORDS + QUERY + fake-host + fragment recursion',
                       'dead_link_check': 'disabled (no connectivity probe; every parsed line kept)',
                       'max_lines_per_channel': MAX_LINES_PER_CHANNEL,
-                      'line_order': 'mobile/migu first, otherwise upstream order',
-                      'on_source_failure': 'retain previous complete playlists',
+                      'extinf': 'tvg-id + tvg-name = canonical channel name; extra lines only differ in display name (线路N); only tvg-logo kept from upstream attributes',
+                      'line_order': 'mobile/migu first, then higher quality tag, then upstream order',
+                      'extra_directives': 'EXTVLCOPT / EXTHTTP / KODIPROP preserved per line',
+                      'on_source_failure': 'non-critical source failures are warnings; sources marked critical:true fail the run',
                   }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
                   report.update(status='published', **details)
                   # README 为静态免责声明，不由任务生成、也不改写

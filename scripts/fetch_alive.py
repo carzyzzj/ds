@@ -30,6 +30,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lineup import extinf, line_rank, logo_for, pick_logo  # noqa: E402
 from promo import is_promo_url  # noqa: E402
 from tvnaming import (PROVINCES, REGION_RANK, format_display, natural_key,  # noqa: E402
                       normalize_name, split_region)
@@ -283,7 +284,7 @@ def collect(sources: list[dict], aliases: dict | None = None, verbose: bool = Tr
 
 
 def render(channels: dict, max_routes: int = 0):
-    """按分类、地域排序，同一频道的多条源拆成「线路N」。"""
+    """按分类、地域排序；同一频道的多条源共用 tvg-id / tvg-name，显示名加「线路N」。"""
     def sort_key(item):
         group = item['group']
         rank = GROUP_ORDER.index(group) if group in GROUP_ORDER else len(GROUP_ORDER)
@@ -294,26 +295,42 @@ def render(channels: dict, max_routes: int = 0):
 
     ordered = sorted(channels.values(), key=sort_key)
 
+    # 同一个台被上游写成两种名字时，格式化后是同一个显示名：线路并到先出现的那条，
+    # 否则播放器里会出现两个同名台，tvg-id 也会撞车
+    owners: dict[str, dict] = {}
+    kept = []
+    for item in ordered:
+        item['display'] = format_display(item['name'])
+        owner = owners.get(item['display'])
+        if owner is None:
+            owners[item['display']] = item
+            kept.append(item)
+            continue
+        for meta, extra, url in item['routes']:
+            if url not in owner['seen']:
+                owner['seen'].add(url)
+                owner['routes'].append((meta, extra, url))
+
     lines = ['#EXTM3U']
     counts = {}
     multi = 0
-    for item in ordered:
-        routes = item['routes']
+    for item in kept:
+        # 不测速：移动 / 咪咕优先，其次清晰度高的，其余保持上游顺序
+        routes = [route for _, route in sorted(
+            enumerate(item['routes']),
+            key=lambda pair: line_rank(pair[0], pair[1][2], pair[1][0]))]
         if max_routes > 0:
             routes = routes[:max_routes]
         if len(routes) > 1:
             multi += 1
-        display = format_display(item['name'])
+        display = item['display']
+        logo = pick_logo([meta for meta, _, _ in routes]) or logo_for(display)
         for index, (meta, extra, url) in enumerate(routes, 1):
-            title = display if index == 1 else '%s 线路%d' % (display, index)
-            # tvg-name 跟着显示名走，保证播放器里和 EPG 对齐
-            meta = re.sub(r'tvg-name="[^"]*"', 'tvg-name="%s"' % title, meta, count=1) \
-                if 'tvg-name=' in meta else meta
-            lines.append('%s group-title="%s",%s' % (meta, item['group'], title))
+            lines.append(extinf(display, item['group'], index, logo))
             lines.extend(extra)
             lines.append(url)
             counts[item['group']] = counts.get(item['group'], 0) + 1
-    return '\n'.join(lines) + '\n', counts, multi
+    return '\n'.join(lines) + '\n', counts, multi, len(kept)
 
 
 # ---------------- 入口 ----------------
@@ -419,7 +436,7 @@ def main(argv=None) -> int:
         print('[alive] 所有源都没取到内容，保留原文件 %s' % output, file=sys.stderr)
         return 1
 
-    content, counts, multi = render(channels, max_routes)
+    content, counts, multi, channel_total = render(channels, max_routes)
     total_routes = sum(counts.values())
 
     # 按源比例校验：期望值 = 各启用源上次收录条数之和；没有历史时退回绝对下限
@@ -463,7 +480,7 @@ def main(argv=None) -> int:
     if summary:
         print('[alive] 分类：%s' % summary)
     print('[alive] 频道 %d 个（其中 %d 个有多条线路），线路 %d 条 → %s（%d 字节，未做连通性探测）'
-          % (len(channels), multi, total_routes, output, output.stat().st_size))
+          % (channel_total, multi, total_routes, output, output.stat().st_size))
     if failed:
         print('[alive] 有 %d 个源失败，本次结果仍达标（期望 ≥ %d 条）：%s'
               % (len(failed), required, ', '.join(failed)))

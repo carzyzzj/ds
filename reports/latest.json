@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-17T02:34:46.385043+00:00",
+  "time": "2026-12-18T01:34:53.571612+00:00",
   "status": "published",
   "policy": "dsj-all-other-sources-channel-list-five-categories-with-promo-filter-no-probe",
   "sources": [
@@ -15,24 +15,35 @@
       "mobile_blocked": 0
     },
     {
-      "source": "Guovin IPv4 / ipv4.m3u",
+      "source": "Best-fan IPTV / cn_all_status.m3u8",
       "scope": "channel-list",
-      "entries": 277,
-      "added": 188,
-      "duplicates": 14,
+      "entries": 482,
+      "added": 462,
+      "duplicates": 16,
       "invalid": 0,
-      "filtered": 75,
+      "filtered": 4,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
     {
-      "source": "Best-fan IPTV / cn_all_status.m3u8",
+      "source": "CCSH/IPTV / live.m3u",
       "scope": "channel-list",
-      "entries": 422,
-      "added": 372,
-      "duplicates": 46,
-      "invalid": 0,
-      "filtered": 4,
+      "entries": 4634,
+      "added": 1541,
+      "duplicates": 177,
+      "invalid": 29,
+      "filtered": 2916,
+      "promo_blocked": 411,
+      "mobile_blocked": 0
+    },
+    {
+      "source": "bang359/dsj / dsjcs.txt",
+      "scope": "all",
+      "entries": 1231,
+      "added": 1053,
+      "duplicates": 178,
+      "invalid": 34,
+      "filtered": 0,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
@@ -40,43 +51,43 @@
       "source": "bang359/dsj / dsj.txt",
       "scope": "all",
       "entries": 376,
-      "added": 310,
-      "duplicates": 66,
+      "added": 247,
+      "duplicates": 129,
       "invalid": 1,
       "filtered": 0,
       "promo_blocked": 277,
       "mobile_blocked": 0
     },
     {
-      "source": "CCSH/IPTV / live.m3u",
-      "scope": "channel-list",
-      "entries": 4851,
-      "added": 1497,
-      "duplicates": 277,
-      "invalid": 14,
-      "filtered": 3077,
-      "promo_blocked": 412,
-      "mobile_blocked": 0
-    },
-    {
-      "source": "bang359/dsj / dsjcs.txt",
+      "source": "bang359/dsj / dsjcs1.txt",
       "scope": "all",
-      "entries": 1231,
-      "added": 1068,
-      "duplicates": 163,
-      "invalid": 34,
+      "entries": 1288,
+      "added": 86,
+      "duplicates": 1202,
+      "invalid": 36,
       "filtered": 0,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
     {
-      "source": "bang359/dsj / dsjcs1.txt",
-      "scope": "all",
-      "entries": 1288,
-      "added": 85,
-      "duplicates": 1203,
-      "invalid": 36,
-      "filtered": 0,
+      "source": "Guovin IPv4 / ipv4.m3u",
+      "scope": "channel-list",
+      "entries": 277,
+      "added": 38,
+      "duplicates": 164,
+      "invalid": 0,
+      "filtered": 75,
+      "promo_blocked": 0,
+      "mobile_blocked": 0
+    },
+    {
+      "source": "vbskycn/iptv IPv4 / iptv4.m3u",
+      "scope": "channel-list",
+      "entries": 333,
+      "added": 10,
+      "duplicates": 29,
+      "invalid": 0,
+      "filtered": 294,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
@@ -84,21 +95,10 @@
       "source": "bang359/dsj / iphone.txt",
       "scope": "all",
       "entries": 77,
-      "added": 35,
-      "duplicates": 42,
+      "added": 30,
+      "duplicates": 47,
       "invalid": 1,
       "filtered": 0,
-      "promo_blocked": 0,
-      "mobile_blocked": 0
-    },
-    {
-      "source": "vbskycn/iptv IPv4 / iptv4.m3u",
-      "scope": "channel-list",
-      "entries": 332,
-      "added": 8,
-      "duplicates": 29,
-      "invalid": 0,
-      "filtered": 295,
       "promo_blocked": 0,
       "mobile_blocked": 0
     },
@@ -114,17 +114,6 @@
       "mobile_blocked": 0
     },
     {
-      "source": "bang359/dsj / yc.txt",
-      "scope": "all",
-      "entries": 633,
-      "added": 205,
-      "duplicates": 428,
-      "invalid": 7,
-      "filtered": 0,
-      "promo_blocked": 5,
-      "mobile_blocked": 0
-    },
-    {
       "source": "YueChan/Live / IPTV.m3u",
       "scope": "channel-list",
       "entries": 95,
@@ -133,6 +122,17 @@
       "invalid": 1,
       "filtered": 42,
       "promo_blocked": 0,
+      "mobile_blocked": 0
+    },
+    {
+      "source": "bang359/dsj / yc.txt",
+      "scope": "all",
+      "entries": 633,
+      "added": 204,
+      "duplicates": 429,
+      "invalid": 7,
+      "filtered": 0,
+      "promo_blocked": 5,
       "mobile_blocked": 0
     },
     {
@@ -158,29 +158,29 @@
       "mobile_blocked": 0
     }
   ],
-  "total_channels": 940,
+  "total_channels": 941,
   "retained_categories": [],
   "new_channels": 806,
-  "total_lines": 2023,
+  "total_lines": 2015,
   "categories": {
     "cctv": {
-      "channels": 52,
-      "lines": 317
+      "channels": 53,
+      "lines": 316
     },
     "local": {
-      "channels": 217,
-      "lines": 707
+      "channels": 216,
+      "lines": 699
     },
     "hmt": {
-      "channels": 73,
-      "lines": 197
+      "channels": 72,
+      "lines": 198
     },
     "international": {
       "channels": 94,
       "lines": 110
     },
     "other": {
-      "channels": 504,
+      "channels": 506,
       "lines": 692
     }
   }

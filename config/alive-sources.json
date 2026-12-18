@@ -7,11 +7,6 @@
   "max_routes_per_channel": 0,
   "sources": [
     {
-      "name": "1905",
-      "url": "https://casa1905.592020.dpdns.org/interface.m3u",
-      "enabled": true
-    },
-    {
       "name": "ipcheck",
       "url": "https://ipcheck.592020.dpdns.org/q?c=FB6255Hedp&i=1&r=0",
       "enabled": true

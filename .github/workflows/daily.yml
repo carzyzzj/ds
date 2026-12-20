@@ -54,7 +54,7 @@ jobs:
           from promo import is_promo_url  # noqa: E402
           # 渲染规则（tvg-id / tvg-name / 线路号 / 排序 / 台标）与精选列表共用一份
           from lineup import (channel_count, extinf, extra_lines, is_mobile_line,  # noqa: E402
-                              line_rank, logo_for, pick_logo)
+                              line_rank, logo_for, pick_logo, strip_line_suffix)
 
           # ===================== 可调参数 =====================
           MAX_LINES_PER_CHANNEL = 8         # 每个频道最多保留几条线路；0 = 不限，靠这个控体积
@@ -122,7 +122,7 @@ jobs:
               name = {'文化精品': '央视文化精品', '翡翠台': 'TVB翡翠台', '凤凰中文台': '凤凰中文',
                       '凤凰资讯台': '凤凰资讯', '凤凰香港台': '凤凰香港'}.get(name, name)
               # 共用规则：去 (720p) [Not 24/7] 等标记、去冗余“频道”、补零、异体字
-              return tv_normalize(name)
+              return strip_line_suffix(tv_normalize(name))
 
 
           def key(name):

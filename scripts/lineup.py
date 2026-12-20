@@ -48,6 +48,16 @@ LOGO_KNOWN = re.compile(
 EXTRA_PREFIX = ('#EXTVLCOPT', '#EXTHTTP', '#KODIPROP', '#EXTVLC')
 EXTRA_LIMIT = 4
 
+# 上游把同频道的多条线路写成「CCTV1 线路2」这种名字：渲染时会重新编号，
+# 所以清洗阶段先把后缀剥掉，否则同一个台会被当成两个频道、tvg-id 也会撞成
+# 「CCTV1-线路2」。
+LINE_SUFFIX_RE = re.compile(r'\s*线路\s*\d+\s*$')
+
+
+def strip_line_suffix(name: str) -> str:
+    """去掉上游自带的「线路N」后缀（仅限结尾，剥空了就保留原名）。"""
+    return LINE_SUFFIX_RE.sub('', name or '').strip() or (name or '').strip()
+
 
 def quality_rank(*texts) -> int:
     """从台名 / 属性里读出清晰度档位，越高越清晰；读不出返回 0。"""

@@ -30,7 +30,8 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lineup import extinf, line_rank, logo_for, pick_logo  # noqa: E402
+from lineup import (extinf, line_rank, logo_for, pick_logo,  # noqa: E402
+                    strip_line_suffix)
 from promo import is_promo_url  # noqa: E402
 from tvnaming import (PROVINCES, REGION_RANK, format_display, natural_key,  # noqa: E402
                       normalize_name, split_region)
@@ -204,7 +205,7 @@ JUNK_EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u2B00-\u2BFF]
 
 def clean_name(raw: str) -> str:
     """台名清洗：机械归一 + 推广名剔除；清洗后为空即视为无效条目。"""
-    name = normalize_name(raw)
+    name = strip_line_suffix(normalize_name(raw))
     if not name or JUNK_EMOJI.search(name):
         return ''
     lowered = name.lower()

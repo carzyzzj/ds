@@ -19,6 +19,14 @@ https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/ch
 http://amdlive-ch01.ctnd.com.edgesuite.net/arirang_3ch/smil:arirang_3ch.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="Arirang-Radio" tvg-name="Arirang Radio" group-title="国际频道",Arirang Radio 线路2
 http://amdlive-ch03.ctnd.com.edgesuite.net/arirang_3ch/smil:arirang_3ch.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="Astro-AEC" tvg-name="Astro AEC" group-title="国际频道",Astro AEC
+https://cdn3.indevs.in/stream/live/aec/
+#EXTINF:-1 tvg-id="Astro-AOD" tvg-name="Astro AOD" group-title="国际频道",Astro AOD
+https://cdn3.indevs.in/stream/live/aod/
+#EXTINF:-1 tvg-id="Astro-QJ" tvg-name="Astro QJ" group-title="国际频道",Astro QJ
+https://cdn3.indevs.in/stream/live/qj/
+#EXTINF:-1 tvg-id="Astro欢喜台" tvg-name="Astro欢喜台" group-title="国际频道",Astro欢喜台
+https://cdn3.indevs.in/stream/live/hxt/
 #EXTINF:-1 tvg-id="BBC-Earth" tvg-name="BBC Earth" group-title="国际频道",BBC Earth
 https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist540p.m3u8
 #EXTINF:-1 tvg-id="BBS" tvg-name="BBS" group-title="国际频道",BBS

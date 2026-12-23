@@ -1,16 +1,16 @@
 {
   "config/supplemental.m3u": "8473e14987e3386a5fe61e8979cfbb45f06ad50c651ff83a02bef51b4836c0d9",
-  "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all_status.m3u8": "92072d7caa0be2cdf3f04b706f4bd369869230f7d1ab307df6f83a37b7690740",
-  "https://guovin.github.io/iptv-api/ipv4.m3u": "972910acff86a00b60bee0aaa1513d76e94ac431b3becaa8404abf9270e43fbd",
-  "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/live.m3u": "f3e3df77b27511c07897fba890d1b180c7ea49168c0e94d9e75dca875959b286",
+  "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all_status.m3u8": "602bd7ad4e9ce3ccff8188cc9587bcbb81d20b8a03816eea5fd86238628a5fd6",
   "https://raw.githubusercontent.com/bang359/dsj/main/dsj.txt": "f89a4579726c3cb6be148bfbd826bd2d084efc7a2978afee013bf2fa31ae0e60",
+  "https://guovin.github.io/iptv-api/ipv4.m3u": "972910acff86a00b60bee0aaa1513d76e94ac431b3becaa8404abf9270e43fbd",
+  "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/live.m3u": "1f0a1bf29ec1aa9fc28b6d3393cc128a931d1af9d003c6a80dd60924db80fd09",
   "https://raw.githubusercontent.com/bang359/dsj/main/dsjcs.txt": "2f7da62cf40cf9b38f7348a3b4a5208a1314f0427ad696ef52c733434b59f8ad",
   "https://raw.githubusercontent.com/bang359/dsj/main/dsjcs1.txt": "ab9086f4f9db6c12864b828c77a4d3da1dea67f62b259272bdbdc81c1237297f",
-  "https://raw.githubusercontent.com/bang359/dsj/main/iphone.txt": "768efc92ac5ead9e234dd621d4a0274e4a2baeb901f14c0244281b5ee3a73f1d",
-  "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u": "bb4612eb4dd335592bd0c009f5f5c386d2b870dd748959e4b4d615c30f5847ad",
+  "https://raw.githubusercontent.com/bang359/dsj/main/iphone.txt": "85516af4d15464842f8a7afc55fbce2f057052067dc4d237abcd02c204c1d266",
+  "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u": "bd79f42a09d9b91005509cd268357c517b8cea5dd5ad480e93db9c83d9cd89a7",
   "https://raw.githubusercontent.com/bang359/dsj/main/yc.txt": "e592d058d8d2a4e9db186cfac7ca7e4c34dcf452918793165b7075397935472f",
-  "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u": "f58e9b08a99863379971b30dcf7abbe2f7198c81e8105d66b6c32ef2dbd0e6d7",
-  "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u": "0d381407e060dcbb374dd3dea84920dde0e058c8c1a1f5d057a17590e82a4579",
   "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u": "f945658ede25eef57fd74d6377fb5d29ffae9959f7781420e595c9d2651490f5",
-  "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u": "15328f59399cc7e7b49f911612bb38a78645bfcd2cb2bcc579cf694b71521fa4"
+  "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u": "f58e9b08a99863379971b30dcf7abbe2f7198c81e8105d66b6c32ef2dbd0e6d7",
+  "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u": "15328f59399cc7e7b49f911612bb38a78645bfcd2cb2bcc579cf694b71521fa4",
+  "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u": "0d381407e060dcbb374dd3dea84920dde0e058c8c1a1f5d057a17590e82a4579"
 }

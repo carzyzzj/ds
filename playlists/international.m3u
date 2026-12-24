@@ -23,7 +23,9 @@ http://amdlive-ch03.ctnd.com.edgesuite.net/arirang_3ch/smil:arirang_3ch.smil/pla
 https://cdn3.indevs.in/stream/live/aec/
 #EXTINF:-1 tvg-id="Astro-AOD" tvg-name="Astro AOD" group-title="国际频道",Astro AOD
 https://cdn3.indevs.in/stream/live/aod/
-#EXTINF:-1 tvg-id="Astro-QJ" tvg-name="Astro QJ" group-title="国际频道",Astro QJ
+#EXTINF:-1 tvg-id="astro-QJ" tvg-name="astro QJ" group-title="国际频道",astro QJ
+http://167.88.62.43:64004/0.ts
+#EXTINF:-1 tvg-id="astro-QJ" tvg-name="astro QJ" group-title="国际频道",astro QJ 线路2
 https://cdn3.indevs.in/stream/live/qj/
 #EXTINF:-1 tvg-id="Astro欢喜台" tvg-name="Astro欢喜台" group-title="国际频道",Astro欢喜台
 https://cdn3.indevs.in/stream/live/hxt/
@@ -53,10 +55,6 @@ https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m
 https://ds2c506obo7m8.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-7zjq3tdqasbg8/51afc09f-23c7-44d8-b866-8c4669d00460/0.m3u8
 #EXTINF:-1 tvg-id="CPBC" tvg-name="CPBC" group-title="国际频道",CPBC
 http://onair1.cpbc.co.kr:1935/tv/smil:live.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="DAZN1" tvg-name="DAZN1" group-title="国际频道",DAZN1
-rtmp://f13h.mine.nu/sat/tv731
-#EXTINF:-1 tvg-id="DAZN2" tvg-name="DAZN2" group-title="国际频道",DAZN2
-rtmp://f13h.mine.nu/sat/tv741
 #EXTINF:-1 tvg-id="EBS+2" tvg-name="EBS+2" group-title="国际频道",EBS+2
 http://ebsonairios.ebs.co.kr/plus2tablet500k/tablet500k/plus2tablet500k.index.m3u8
 #EXTINF:-1 tvg-id="EBS-KIDS" tvg-name="EBS-KIDS" group-title="国际频道",EBS-KIDS
@@ -155,8 +153,14 @@ http://5ddfc48289114.streamlock.net/CHsoom/LIVE/playist.m3u8
 http://1.222.207.80:1935/live/cjbtv/playlist.m3u8
 #EXTINF:-1 tvg-id="SBS-JTV" tvg-name="SBS JTV" group-title="国际频道",SBS JTV
 http://61.85.197.53:1935/jtv_live/myStream/playlist.m3u8
+#EXTINF:-1 tvg-id="SBS-plus" tvg-name="SBS plus" group-title="国际频道",SBS plus
+http://167.88.62.43:64006/0.ts
+#EXTINF:-1 tvg-id="sbs-sport" tvg-name="sbs sport" group-title="国际频道",sbs sport
+http://167.88.62.43:64029/0.ts
 #EXTINF:-1 tvg-id="Shopping-NT" tvg-name="Shopping NT" group-title="国际频道",Shopping NT
 https://live.shoppingntmall.com/live/10011.m3u8
+#EXTINF:-1 tvg-id="sky-sport" tvg-name="sky sport" group-title="国际频道",sky sport
+http://167.88.62.43:64023/0.ts
 #EXTINF:-1 tvg-id="trace-sport" tvg-name="trace sport" group-title="国际频道",trace sport
 https://lightning-tracesport-samsungau.amagi.tv/playlist1080p.m3u8
 #EXTINF:-1 tvg-id="TV" tvg-name="TV" group-title="国际频道",TV
@@ -187,6 +191,8 @@ https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00143-younghollywoodl-younghollywoo
 https://rt-glb.rttv.com/dvr/rtnews/playlist_4500Kb.m3u8
 #EXTINF:-1 tvg-id="印度NDTV" tvg-name="印度NDTV" group-title="国际频道",印度NDTV
 https://ndtv24x7elemarchana.akamaized.net/hls/live/2003678/ndtv24x7/master.m3u8
+#EXTINF:-1 tvg-id="日本新闻" tvg-name="日本新闻" group-title="国际频道",日本新闻
+http://167.88.62.43:64002/0.ts
 #EXTINF:-1 tvg-id="法国时尚" tvg-name="法国时尚" group-title="国际频道",法国时尚
 http://lb.streaming.sk/fashiontv/stream/chunklist_w1702070444.m3u8
 #EXTINF:-1 tvg-id="泰国ASTV" tvg-name="泰国ASTV" group-title="国际频道",泰国ASTV

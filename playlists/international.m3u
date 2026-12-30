@@ -23,10 +23,10 @@ http://amdlive-ch03.ctnd.com.edgesuite.net/arirang_3ch/smil:arirang_3ch.smil/pla
 https://cdn3.indevs.in/stream/live/aec/
 #EXTINF:-1 tvg-id="Astro-AOD" tvg-name="Astro AOD" group-title="国际频道",Astro AOD
 https://cdn3.indevs.in/stream/live/aod/
-#EXTINF:-1 tvg-id="Astro-QJ" tvg-name="Astro QJ" group-title="国际频道",Astro QJ
-https://cdn3.indevs.in/stream/live/qj/
-#EXTINF:-1 tvg-id="Astro-QJ" tvg-name="Astro QJ" group-title="国际频道",Astro QJ 线路2
+#EXTINF:-1 tvg-id="astro-QJ" tvg-name="astro QJ" group-title="国际频道",astro QJ
 http://167.88.62.43:64004/0.ts
+#EXTINF:-1 tvg-id="astro-QJ" tvg-name="astro QJ" group-title="国际频道",astro QJ 线路2
+https://cdn3.indevs.in/stream/live/qj/
 #EXTINF:-1 tvg-id="Astro欢喜台" tvg-name="Astro欢喜台" group-title="国际频道",Astro欢喜台
 https://cdn3.indevs.in/stream/live/hxt/
 #EXTINF:-1 tvg-id="BBC-Earth" tvg-name="BBC Earth" group-title="国际频道",BBC Earth
